@@ -30,9 +30,23 @@
     <link rel="dns-prefetch" href="https://cdn.tailwindcss.com">
     <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
 
+    <!-- Theme-aware favicon -->
+    <link rel="icon" href="Logo L.png" type="image/png" media="(prefers-color-scheme: light)">
+    <link rel="icon" href="Logo D.png" type="image/png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="favicon.ico">
+
+    <!-- Apply theme before first paint (avoid flash of wrong theme) -->
+    <script>
+        (function () {
+            var t = localStorage.getItem('portfolio-theme');
+            if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            }
+        })();
+    </script>
+
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="icon" href="favicon.ico">
 
     <!-- JSON-LD Structured Data -->
     <script type="application/ld+json">
@@ -62,10 +76,11 @@
     </script>
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
                     colors: {
-                        brand: { DEFAULT: '#06b6d4', dark: '#0891b2', light: '#67e8f9' }
+                        brand: { DEFAULT: '#06b6d4', dark: '#0891b2', light: '#67e8f9', deep: '#0e7490' }
                     },
                     animation: {
                         'fade-in': 'fadeIn 0.6s ease-out forwards',
@@ -81,13 +96,14 @@
     </script>
     <style>
         html { scroll-behavior: smooth; }
+        body, nav, section, footer { transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease; }
         .reveal { opacity: 0; transform: translateY(30px); transition: all 0.7s ease-out; }
         .reveal.visible { opacity: 1; transform: translateY(0); }
         .reveal-s1.visible { transition-delay: 0.1s; }
         .reveal-s2.visible { transition-delay: 0.2s; }
         .reveal-s3.visible { transition-delay: 0.3s; }
         .reveal-s4.visible { transition-delay: 0.4s; }
-        .timeline::before { content: ''; position: absolute; left: 50%; transform: translateX(-50%); width: 2px; height: 100%; background: linear-gradient(180deg, #06b6d4, #0891b2, #0f172a); top: 0; }
+        .timeline::before { content: ''; position: absolute; left: 50%; transform: translateX(-50%); width: 2px; height: 100%; background: linear-gradient(180deg, #06b6d4, #0891b2, transparent); top: 0; }
         @media (max-width: 768px) {
             .timeline::before { left: 15px; }
             .timeline .flex-col { padding-left: 40px; }
@@ -132,78 +148,79 @@
         }
     </style>
 </head>
-<body class="bg-slate-900 text-slate-300 font-sans antialiased">
+<body class="bg-slate-50 text-slate-600 dark:bg-slate-900 dark:text-slate-300 font-sans antialiased">
 
     <!-- NAV -->
-    <nav id="nav" class="fixed top-0 w-full z-50 backdrop-blur-lg bg-slate-950/80 border-b border-slate-800/50 transition-all duration-300">
+    <nav id="nav" class="fixed top-0 w-full z-50 backdrop-blur-lg bg-white/80 dark:bg-slate-950/80 border-b border-slate-200 dark:border-slate-800/50 transition-all duration-300">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between py-3">
-            <a href="#hero" class="text-lg sm:text-xl font-bold text-white tracking-tight hover:text-brand transition-colors">
-                Ale<span class="text-brand">JCP</span>
+            <a href="#hero" class="flex items-center shrink-0" aria-label="AleJCP — Inicio">
+                <img src="Logo L.png" alt="AleJCP" class="h-8 w-auto max-w-[180px] object-contain object-left dark:hidden">
+                <img src="Logo D.png" alt="AleJCP" class="hidden h-8 w-auto max-w-[180px] object-contain object-left dark:block">
             </a>
-            <button id="menu-toggle" class="sm:hidden text-slate-300 hover:text-white text-xl focus:outline-none" aria-label="Menú">
+            <button id="menu-toggle" class="sm:hidden text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white text-xl focus:outline-none" aria-label="Menú">
                 <i class="fas fa-bars"></i>
             </button>
             <ul id="menu" class="hidden sm:flex flex-col sm:flex-row w-full sm:w-auto mt-3 sm:mt-0 gap-1 sm:gap-6 text-sm font-medium">
-                <li><a href="#about" data-i18n="nav.about" class="block py-2 px-3 text-slate-300 hover:text-brand transition-colors rounded-lg hover:bg-slate-800/50">Sobre Mí</a></li>
-                <li><a href="#experience" data-i18n="nav.experience" class="block py-2 px-3 text-slate-300 hover:text-brand transition-colors rounded-lg hover:bg-slate-800/50">Experiencia</a></li>
-                <li><a href="#skills" data-i18n="nav.skills" class="block py-2 px-3 text-slate-300 hover:text-brand transition-colors rounded-lg hover:bg-slate-800/50">Skills</a></li>
-                <li><a href="#education" data-i18n="nav.education" class="block py-2 px-3 text-slate-300 hover:text-brand transition-colors rounded-lg hover:bg-slate-800/50">Educación</a></li>
-                <li><a href="#projects" data-i18n="nav.projects" class="block py-2 px-3 text-slate-300 hover:text-brand transition-colors rounded-lg hover:bg-slate-800/50">Proyectos</a></li>
-                <li><a href="#contact" data-i18n="nav.contact" class="block py-2 px-3 text-slate-300 hover:text-brand transition-colors rounded-lg hover:bg-slate-800/50">Contacto</a></li>
+                <li><a href="#about" data-i18n="nav.about" class="block py-2 px-3 text-slate-700 dark:text-slate-300 hover:text-brand-deep dark:hover:text-brand transition-colors rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/50">Sobre Mí</a></li>
+                <li><a href="#experience" data-i18n="nav.experience" class="block py-2 px-3 text-slate-700 dark:text-slate-300 hover:text-brand-deep dark:hover:text-brand transition-colors rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/50">Experiencia</a></li>
+                <li><a href="#skills" data-i18n="nav.skills" class="block py-2 px-3 text-slate-700 dark:text-slate-300 hover:text-brand-deep dark:hover:text-brand transition-colors rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/50">Skills</a></li>
+                <li><a href="#education" data-i18n="nav.education" class="block py-2 px-3 text-slate-700 dark:text-slate-300 hover:text-brand-deep dark:hover:text-brand transition-colors rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/50">Educación</a></li>
+                <li><a href="#projects" data-i18n="nav.projects" class="block py-2 px-3 text-slate-700 dark:text-slate-300 hover:text-brand-deep dark:hover:text-brand transition-colors rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/50">Proyectos</a></li>
+                <li><a href="#contact" data-i18n="nav.contact" class="block py-2 px-3 text-slate-700 dark:text-slate-300 hover:text-brand-deep dark:hover:text-brand transition-colors rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/50">Contacto</a></li>
             </ul>
         </div>
     </nav>
 
     <!-- HERO -->
     <section id="hero" class="relative min-h-screen flex items-center justify-center px-4 pt-16">
-        <div class="absolute inset-0 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800"></div>
+        <div class="absolute inset-0 bg-gradient-to-br from-white dark:from-slate-950 via-slate-50 dark:via-slate-900 to-slate-100 dark:to-slate-800"></div>
         <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(circle at 25% 50%, #06b6d4 1px, transparent 1px); background-size: 40px 40px;"></div>
         <div class="relative z-10 text-center max-w-2xl mx-auto">
             <img src="assets/img/alejandro.png" alt="Alejandro Chiquito" class="w-32 h-32 sm:w-40 sm:h-40 rounded-full mx-auto mb-6 border-4 border-brand shadow-lg shadow-brand/20 object-cover">
-            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white mb-4 tracking-tight">
-                Alejandro <span class="text-brand">Chiquito</span>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white mb-4 tracking-tight">
+                Alejandro <span class="text-brand-deep dark:text-brand">Chiquito</span>
             </h1>
-            <p data-i18n="hero.role" class="text-lg sm:text-xl text-slate-400 mb-2 font-medium">Backend Engineer</p>
+            <p data-i18n="hero.role" class="text-lg sm:text-xl text-slate-600 dark:text-slate-400 mb-2 font-medium">Backend Engineer</p>
             <p data-i18n="hero.tagline" class="text-slate-500 mb-8 max-w-lg mx-auto">.NET &amp; Laravel Specialist · ERP Architect</p>
             <div class="flex flex-wrap justify-center gap-3">
                 <a href="#projects" class="btn-shine inline-flex items-center gap-2 bg-brand hover:bg-brand-dark text-slate-900 font-semibold px-6 py-3 rounded-full transition-all duration-300 shadow-lg shadow-brand/25 hover:shadow-brand/40">
                     <i class="fas fa-rocket"></i> <span data-i18n="hero.cta1">Ver Proyectos</span>
                 </a>
-                <a href="Alejandro Jose Chiquito Petit C V.pdf" download class="btn-shine inline-flex items-center gap-2 border border-slate-600 hover:border-brand text-slate-300 hover:text-brand font-semibold px-6 py-3 rounded-full transition-all duration-300">
+                <a href="Alejandro Jose Chiquito Petit C V.pdf" download class="btn-shine inline-flex items-center gap-2 border border-slate-300 dark:border-slate-600 hover:border-brand text-slate-700 dark:text-slate-300 hover:text-brand-deep dark:hover:text-brand font-semibold px-6 py-3 rounded-full transition-all duration-300">
                     <i class="fas fa-download"></i> <span data-i18n="hero.cta2">Descargar CV</span>
                 </a>
             </div>
         </div>
         <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
-            <a href="#about" class="text-slate-500 hover:text-brand transition-colors"><i class="fas fa-chevron-down text-2xl"></i></a>
+            <a href="#about" class="text-slate-500 hover:text-brand-deep dark:hover:text-brand transition-colors"><i class="fas fa-chevron-down text-2xl"></i></a>
         </div>
     </section>
 
     <!-- SOBRE MÍ -->
-    <section id="about" class="relative py-20 sm:py-28 bg-slate-800">
+    <section id="about" class="relative py-20 sm:py-28 bg-white dark:bg-slate-800">
         <div class="max-w-5xl mx-auto px-4 sm:px-6">
             <div class="flex flex-col lg:flex-row items-center gap-10 lg:gap-16 reveal">
-                <div class="w-48 h-48 sm:w-56 sm:h-56 flex-shrink-0 rounded-2xl overflow-hidden shadow-2xl shadow-brand/10 border border-slate-700">
+                <div class="w-48 h-48 sm:w-56 sm:h-56 flex-shrink-0 rounded-2xl overflow-hidden shadow-2xl shadow-brand/10 border border-slate-200 dark:border-slate-700">
                     <img src="assets/img/alejandro.png" alt="Alejandro Chiquito" class="w-full h-full object-cover">
                 </div>
                 <div>
-                    <p data-i18n="about.label" class="text-brand font-semibold text-sm uppercase tracking-wider mb-2 reveal">Sobre Mí</p>
-                    <h2 data-i18n-html="about.heading" class="text-3xl sm:text-4xl font-bold text-white mb-5 reveal">Ingeniero de Sistemas &amp;<br><span class="text-brand">Backend Engineer</span></h2>
-                    <p data-i18n-html="about.bio" class="text-slate-400 leading-relaxed text-base sm:text-lg reveal">
-                        Especializado en el ecosistema <strong class="text-white">.NET (C#)</strong> y <strong class="text-white">PHP</strong>, con experiencia comprobada en desarrollo de sistemas ERP, automatización de procesos empresariales e integración con APIs y hardware. Diseño soluciones backend que escalan, destacando en la implementación de pipelines <strong class="text-brand">CI/CD</strong> y despliegues en <strong class="text-white">Windows Server con IIS</strong>, así como <strong class="text-white">Nginx</strong> y <strong class="text-white">Apache</strong> en entornos Linux.
+                    <p data-i18n="about.label" class="text-brand-deep dark:text-brand font-semibold text-sm uppercase tracking-wider mb-2 reveal">Sobre Mí</p>
+                    <h2 data-i18n-html="about.heading" class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mb-5 reveal">Ingeniero de Sistemas &amp;<br><span class="text-brand-deep dark:text-brand">Backend Engineer</span></h2>
+                    <p data-i18n-html="about.bio" class="text-slate-600 dark:text-slate-400 leading-relaxed text-base sm:text-lg reveal">
+                        Especializado en el ecosistema <strong class="text-slate-900 dark:text-white">.NET (C#)</strong> y <strong class="text-slate-900 dark:text-white">PHP</strong>, con experiencia comprobada en desarrollo de sistemas ERP, automatización de procesos empresariales e integración con APIs y hardware. Diseño soluciones backend que escalan, destacando en la implementación de pipelines <strong class="text-brand-deep dark:text-brand">CI/CD</strong> y despliegues en <strong class="text-slate-900 dark:text-white">Windows Server con IIS</strong>, así como <strong class="text-slate-900 dark:text-white">Nginx</strong> y <strong class="text-slate-900 dark:text-white">Apache</strong> en entornos Linux.
                     </p>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8 reveal">
-                        <div class="bg-slate-900/60 border border-slate-700/50 rounded-xl p-4 text-center hover:border-brand/40 transition-all duration-300">
-                            <div class="text-3xl font-extrabold text-brand"><span class="counter" data-target="40" data-suffix="+">0+</span></div>
-                            <div data-i18n-html="about.stat1" class="text-slate-400 text-sm mt-1">Sucursales con deploy<br>automatizado</div>
+                        <div class="bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700/50 rounded-xl p-4 text-center hover:border-brand/40 transition-all duration-300">
+                            <div class="text-3xl font-extrabold text-brand-deep dark:text-brand"><span class="counter" data-target="40" data-suffix="+">0+</span></div>
+                            <div data-i18n-html="about.stat1" class="text-slate-600 dark:text-slate-400 text-sm mt-1">Sucursales con deploy<br>automatizado</div>
                         </div>
-                        <div class="bg-slate-900/60 border border-slate-700/50 rounded-xl p-4 text-center hover:border-brand/40 transition-all duration-300">
-                            <div class="text-3xl font-extrabold text-brand"><span class="counter" data-target="10" data-suffix="K+">0K+</span></div>
-                            <div data-i18n-html="about.stat2" class="text-slate-400 text-sm mt-1">Productos actualizados<br>en tiempo real</div>
+                        <div class="bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700/50 rounded-xl p-4 text-center hover:border-brand/40 transition-all duration-300">
+                            <div class="text-3xl font-extrabold text-brand-deep dark:text-brand"><span class="counter" data-target="10" data-suffix="K+">0K+</span></div>
+                            <div data-i18n-html="about.stat2" class="text-slate-600 dark:text-slate-400 text-sm mt-1">Productos actualizados<br>en tiempo real</div>
                         </div>
-                        <div class="bg-slate-900/60 border border-slate-700/50 rounded-xl p-4 text-center hover:border-brand/40 transition-all duration-300">
-                            <div class="text-3xl font-extrabold text-brand"><span class="counter" data-target="4" data-suffix="+">0+</span></div>
-                            <div data-i18n-html="about.stat3" class="text-slate-400 text-sm mt-1">Años de experiencia<br>en desarrollo</div>
+                        <div class="bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700/50 rounded-xl p-4 text-center hover:border-brand/40 transition-all duration-300">
+                            <div class="text-3xl font-extrabold text-brand-deep dark:text-brand"><span class="counter" data-target="4" data-suffix="+">0+</span></div>
+                            <div data-i18n-html="about.stat3" class="text-slate-600 dark:text-slate-400 text-sm mt-1">Años de experiencia<br>en desarrollo</div>
                         </div>
                     </div>
                 </div>
@@ -212,44 +229,44 @@
     </section>
 
     <!-- EXPERIENCIA -->
-    <section id="experience" class="py-20 sm:py-28 bg-slate-900">
+    <section id="experience" class="py-20 sm:py-28 bg-slate-50 dark:bg-slate-900">
         <div class="max-w-4xl mx-auto px-4 sm:px-6">
-            <p data-i18n="exp.label" class="text-brand font-semibold text-sm uppercase tracking-wider text-center mb-2 reveal">Experiencia</p>
-            <h2 data-i18n="exp.heading" class="text-3xl sm:text-4xl font-bold text-white text-center mb-14 reveal">Logros de Impacto</h2>
+            <p data-i18n="exp.label" class="text-brand-deep dark:text-brand font-semibold text-sm uppercase tracking-wider text-center mb-2 reveal">Experiencia</p>
+            <h2 data-i18n="exp.heading" class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white text-center mb-14 reveal">Logros de Impacto</h2>
 
             <div class="timeline relative space-y-12">
                 <!-- Job 1 -->
                 <div class="relative flex flex-col md:flex-row gap-6 md:gap-10 items-start reveal">
                     <div class="md:w-5/12 md:text-right md:pr-10">
-                        <span class="inline-block bg-brand/15 text-brand text-xs font-bold px-3 py-1 rounded-full mb-2">08/2022 — Presente</span>
-                        <h3 data-i18n="exp.j1.title" class="text-white font-bold text-lg">Desarrollador C# | .NET FullStack</h3>
-                        <p class="text-slate-400 text-sm">Informática Unix, C.A.</p>
+                        <span class="inline-block bg-brand/15 text-brand-deep dark:text-brand text-xs font-bold px-3 py-1 rounded-full mb-2">08/2022 — Presente</span>
+                        <h3 data-i18n="exp.j1.title" class="text-slate-900 dark:text-white font-bold text-lg">Desarrollador C# | .NET FullStack</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm">Enterprise Software & Retail Solutions Firm</p>
                     </div>
-                    <div class="md:flex absolute left-1/2 -translate-x-1/2 w-4 h-4 bg-brand rounded-full border-4 border-slate-900 z-10 timeline-dot hidden"></div>
+                    <div class="md:flex absolute left-1/2 -translate-x-1/2 w-4 h-4 bg-brand rounded-full border-4 border-slate-50 dark:border-slate-900 z-10 timeline-dot hidden"></div>
                     <div class="md:w-7/12 md:pl-10 space-y-3">
                         <div class="flex items-start gap-3">
-                            <i class="fas fa-check-circle text-brand mt-1 text-sm"></i>
-                            <p data-i18n-html="exp.j1.b1" class="text-slate-400 text-sm">Automaticé la actualización de precios para <strong class="text-white">+10,000 artículos</strong> en tiempo real integrando la API de etiquetas electrónicas AIMS, eliminando errores manuales.</p>
+                            <i class="fas fa-check-circle text-brand-deep dark:text-brand mt-1 text-sm"></i>
+                            <p data-i18n-html="exp.j1.b1" class="text-slate-600 dark:text-slate-400 text-sm">Automaticé la actualización de precios para <strong class="text-slate-900 dark:text-white">+10,000 artículos</strong> en tiempo real integrando la API de etiquetas electrónicas AIMS, eliminando errores manuales.</p>
                         </div>
                         <div class="flex items-start gap-3">
-                            <i class="fas fa-check-circle text-brand mt-1 text-sm"></i>
-                            <p data-i18n-html="exp.j1.b2" class="text-slate-400 text-sm">Diseñé un sistema centralizado de despliegue que distribuye actualizaciones a <strong class="text-white">40+ sucursales</strong> simultáneamente, reduciendo el tiempo de deployment de horas a minutos.</p>
+                            <i class="fas fa-check-circle text-brand-deep dark:text-brand mt-1 text-sm"></i>
+                            <p data-i18n-html="exp.j1.b2" class="text-slate-600 dark:text-slate-400 text-sm">Diseñé un sistema centralizado de despliegue que distribuye actualizaciones a <strong class="text-slate-900 dark:text-white">40+ sucursales</strong> simultáneamente, reduciendo el tiempo de deployment de horas a minutos.</p>
                         </div>
                         <div class="flex items-start gap-3">
-                            <i class="fas fa-check-circle text-brand mt-1 text-sm"></i>
-                            <p data-i18n-html="exp.j1.b3" class="text-slate-400 text-sm">Integré dispositivos biométricos <strong class="text-white">Hikvision</strong> mediante ISAPI y .NET SDK, automatizando el registro de asistencia para el cálculo de nómina.</p>
+                            <i class="fas fa-check-circle text-brand-deep dark:text-brand mt-1 text-sm"></i>
+                            <p data-i18n-html="exp.j1.b3" class="text-slate-600 dark:text-slate-400 text-sm">Integré dispositivos biométricos <strong class="text-slate-900 dark:text-white">Hikvision</strong> mediante ISAPI y .NET SDK, automatizando el registro de asistencia para el cálculo de nómina.</p>
                         </div>
                         <div class="flex items-start gap-3">
-                            <i class="fas fa-check-circle text-brand mt-1 text-sm"></i>
-                            <p data-i18n-html="exp.j1.b4" class="text-slate-400 text-sm">Desarrollé módulo de <strong class="text-white">nómina</strong> adaptado a la legislación venezolana, asegurando compliance y precisión en prestaciones.</p>
+                            <i class="fas fa-check-circle text-brand-deep dark:text-brand mt-1 text-sm"></i>
+                            <p data-i18n-html="exp.j1.b4" class="text-slate-600 dark:text-slate-400 text-sm">Desarrollé módulo de <strong class="text-slate-900 dark:text-white">nómina</strong> adaptado a la legislación venezolana, asegurando compliance y precisión en prestaciones.</p>
                         </div>
                         <div class="flex flex-wrap gap-1.5 mt-3">
-                            <span class="skill-tag text-xs bg-slate-800 text-brand px-2 py-0.5 rounded border border-slate-700/50">C#</span>
-                            <span class="skill-tag text-xs bg-slate-800 text-brand px-2 py-0.5 rounded border border-slate-700/50">WinForms</span>
-                            <span class="skill-tag text-xs bg-slate-800 text-brand px-2 py-0.5 rounded border border-slate-700/50">ASP.NET Core</span>
-                            <span class="skill-tag text-xs bg-slate-800 text-brand px-2 py-0.5 rounded border border-slate-700/50">WCF</span>
-                            <span class="skill-tag text-xs bg-slate-800 text-brand px-2 py-0.5 rounded border border-slate-700/50">SQL Server</span>
-                            <span class="skill-tag text-xs bg-slate-800 text-brand px-2 py-0.5 rounded border border-slate-700/50">IIS</span>
+                            <span class="skill-tag text-xs bg-slate-100 text-brand-deep dark:bg-slate-800 dark:text-brand px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700/50">C#</span>
+                            <span class="skill-tag text-xs bg-slate-100 text-brand-deep dark:bg-slate-800 dark:text-brand px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700/50">WinForms</span>
+                            <span class="skill-tag text-xs bg-slate-100 text-brand-deep dark:bg-slate-800 dark:text-brand px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700/50">ASP.NET Core</span>
+                            <span class="skill-tag text-xs bg-slate-100 text-brand-deep dark:bg-slate-800 dark:text-brand px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700/50">WCF</span>
+                            <span class="skill-tag text-xs bg-slate-100 text-brand-deep dark:bg-slate-800 dark:text-brand px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700/50">SQL Server</span>
+                            <span class="skill-tag text-xs bg-slate-100 text-brand-deep dark:bg-slate-800 dark:text-brand px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700/50">IIS</span>
                         </div>
                     </div>
                 </div>
@@ -257,32 +274,32 @@
                 <!-- Job 2 -->
                 <div class="relative flex flex-col md:flex-row gap-6 md:gap-10 items-start reveal">
                     <div class="md:w-5/12 md:text-right md:pr-10">
-                        <span class="inline-block bg-brand/15 text-brand text-xs font-bold px-3 py-1 rounded-full mb-2">10/2022 — Presente</span>
-                        <h3 data-i18n="exp.j2.title" class="text-white font-bold text-lg">Desarrollador Web</h3>
-                        <p data-i18n="exp.j2.company" class="text-slate-400 text-sm">Freelance / Independiente</p>
+                        <span class="inline-block bg-brand/15 text-brand-deep dark:text-brand text-xs font-bold px-3 py-1 rounded-full mb-2">10/2022 — Presente</span>
+                        <h3 data-i18n="exp.j2.title" class="text-slate-900 dark:text-white font-bold text-lg">Desarrollador Web</h3>
+                        <p data-i18n="exp.j2.company" class="text-slate-600 dark:text-slate-400 text-sm">Freelance / Independiente</p>
                     </div>
-                    <div class="md:flex absolute left-1/2 -translate-x-1/2 w-4 h-4 bg-brand rounded-full border-4 border-slate-900 z-10 timeline-dot hidden"></div>
+                    <div class="md:flex absolute left-1/2 -translate-x-1/2 w-4 h-4 bg-brand rounded-full border-4 border-slate-50 dark:border-slate-900 z-10 timeline-dot hidden"></div>
                     <div class="md:w-7/12 md:pl-10 space-y-3">
                         <div class="flex items-start gap-3">
-                            <i class="fas fa-check-circle text-brand mt-1 text-sm"></i>
-                            <p data-i18n-html="exp.j2.b1" class="text-slate-400 text-sm">Lideré el ciclo completo de desarrollo con clientes directos: desde el <strong class="text-white">análisis de requisitos</strong> hasta la implementación y capacitación, entregando soluciones funcionales con una sola sesión de onboarding.</p>
+                            <i class="fas fa-check-circle text-brand-deep dark:text-brand mt-1 text-sm"></i>
+                            <p data-i18n-html="exp.j2.b1" class="text-slate-600 dark:text-slate-400 text-sm">Lideré el ciclo completo de desarrollo con clientes directos: desde el <strong class="text-slate-900 dark:text-white">análisis de requisitos</strong> hasta la implementación y capacitación, entregando soluciones funcionales con una sola sesión de onboarding.</p>
                         </div>
                         <div class="flex items-start gap-3">
-                            <i class="fas fa-check-circle text-brand mt-1 text-sm"></i>
-                            <p data-i18n-html="exp.j2.b2" class="text-slate-400 text-sm">Participé en el <strong class="text-white">mantenimiento evolutivo</strong> de la plataforma enigmaweb.cl con <strong class="text-white">PHP CodeIgniter</strong>, implementando nuevos módulos sin afectar la operación del sistema en producción.</p>
+                            <i class="fas fa-check-circle text-brand-deep dark:text-brand mt-1 text-sm"></i>
+                            <p data-i18n-html="exp.j2.b2" class="text-slate-600 dark:text-slate-400 text-sm">Participé en el <strong class="text-slate-900 dark:text-white">mantenimiento evolutivo</strong> de la plataforma enigmaweb.cl con <strong class="text-slate-900 dark:text-white">PHP CodeIgniter</strong>, implementando nuevos módulos sin afectar la operación del sistema en producción.</p>
                         </div>
                         <div class="flex items-start gap-3">
-                            <i class="fas fa-check-circle text-brand mt-1 text-sm"></i>
-                            <p data-i18n-html="exp.j2.b3" class="text-slate-400 text-sm">Desplegué aplicaciones web con <strong class="text-white">Laravel</strong>, MVC y MySQL en servidores Linux Ubuntu con Nginx, aplicando CI/CD con <strong class="text-white">GitHub Actions</strong> para despliegues automatizados.</p>
+                            <i class="fas fa-check-circle text-brand-deep dark:text-brand mt-1 text-sm"></i>
+                            <p data-i18n-html="exp.j2.b3" class="text-slate-600 dark:text-slate-400 text-sm">Desplegué aplicaciones web con <strong class="text-slate-900 dark:text-white">Laravel</strong>, MVC y MySQL en servidores Linux Ubuntu con Nginx, aplicando CI/CD con <strong class="text-slate-900 dark:text-white">GitHub Actions</strong> para despliegues automatizados.</p>
                         </div>
                         <div class="flex flex-wrap gap-1.5 mt-3">
-                            <span class="skill-tag text-xs bg-slate-800 text-brand px-2 py-0.5 rounded border border-slate-700/50">PHP</span>
-                            <span class="skill-tag text-xs bg-slate-800 text-brand px-2 py-0.5 rounded border border-slate-700/50">Laravel</span>
-                            <span class="skill-tag text-xs bg-slate-800 text-brand px-2 py-0.5 rounded border border-slate-700/50">CodeIgniter</span>
-                            <span class="skill-tag text-xs bg-slate-800 text-brand px-2 py-0.5 rounded border border-slate-700/50">MySQL</span>
-                            <span class="skill-tag text-xs bg-slate-800 text-brand px-2 py-0.5 rounded border border-slate-700/50">Nginx</span>
-                            <span class="skill-tag text-xs bg-slate-800 text-brand px-2 py-0.5 rounded border border-slate-700/50">GitHub Actions</span>
-                            <span class="skill-tag text-xs bg-slate-800 text-brand px-2 py-0.5 rounded border border-slate-700/50">Ubuntu</span>
+                            <span class="skill-tag text-xs bg-slate-100 text-brand-deep dark:bg-slate-800 dark:text-brand px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700/50">PHP</span>
+                            <span class="skill-tag text-xs bg-slate-100 text-brand-deep dark:bg-slate-800 dark:text-brand px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700/50">Laravel</span>
+                            <span class="skill-tag text-xs bg-slate-100 text-brand-deep dark:bg-slate-800 dark:text-brand px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700/50">CodeIgniter</span>
+                            <span class="skill-tag text-xs bg-slate-100 text-brand-deep dark:bg-slate-800 dark:text-brand px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700/50">MySQL</span>
+                            <span class="skill-tag text-xs bg-slate-100 text-brand-deep dark:bg-slate-800 dark:text-brand px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700/50">Nginx</span>
+                            <span class="skill-tag text-xs bg-slate-100 text-brand-deep dark:bg-slate-800 dark:text-brand px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700/50">GitHub Actions</span>
+                            <span class="skill-tag text-xs bg-slate-100 text-brand-deep dark:bg-slate-800 dark:text-brand px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700/50">Ubuntu</span>
                         </div>
                     </div>
                 </div>
@@ -290,20 +307,20 @@
                 <!-- Job 3 -->
                 <div class="relative flex flex-col md:flex-row gap-6 md:gap-10 items-start reveal">
                     <div class="md:w-5/12 md:text-right md:pr-10">
-                        <span class="inline-block bg-brand/15 text-brand text-xs font-bold px-3 py-1 rounded-full mb-2">03/2023 — 09/2024</span>
-                        <h3 data-i18n="exp.j3.title" class="text-white font-bold text-lg">Profesor Universitario</h3>
-                        <p data-i18n="exp.j3.company" class="text-slate-400 text-sm">UNEFA · Lenguaje de Programación I</p>
+                        <span class="inline-block bg-brand/15 text-brand-deep dark:text-brand text-xs font-bold px-3 py-1 rounded-full mb-2">03/2023 — 09/2024</span>
+                        <h3 data-i18n="exp.j3.title" class="text-slate-900 dark:text-white font-bold text-lg">Profesor Universitario</h3>
+                        <p data-i18n="exp.j3.company" class="text-slate-600 dark:text-slate-400 text-sm">UNEFA · Lenguaje de Programación I</p>
                     </div>
-                    <div class="md:flex absolute left-1/2 -translate-x-1/2 w-4 h-4 bg-brand rounded-full border-4 border-slate-900 z-10 timeline-dot hidden"></div>
+                    <div class="md:flex absolute left-1/2 -translate-x-1/2 w-4 h-4 bg-brand rounded-full border-4 border-slate-50 dark:border-slate-900 z-10 timeline-dot hidden"></div>
                     <div class="md:w-7/12 md:pl-10 space-y-3">
                         <div class="flex items-start gap-3">
-                            <i class="fas fa-check-circle text-brand mt-1 text-sm"></i>
-                            <p data-i18n-html="exp.j3.b1" class="text-slate-400 text-sm">Formé a <strong class="text-white">+200 estudiantes</strong> en fundamentos de programación estructurada y orientada a objetos con C++, desarrollando contenidos sobre funciones, arreglos, apuntadores y recursividad.</p>
+                            <i class="fas fa-check-circle text-brand-deep dark:text-brand mt-1 text-sm"></i>
+                            <p data-i18n-html="exp.j3.b1" class="text-slate-600 dark:text-slate-400 text-sm">Formé a <strong class="text-slate-900 dark:text-white">+200 estudiantes</strong> en fundamentos de programación estructurada y orientada a objetos con C++, desarrollando contenidos sobre funciones, arreglos, apuntadores y recursividad.</p>
                         </div>
                         <div class="flex flex-wrap gap-1.5 mt-3">
-                            <span class="skill-tag text-xs bg-slate-800 text-brand px-2 py-0.5 rounded border border-slate-700/50">C++</span>
-                            <span class="skill-tag text-xs bg-slate-800 text-brand px-2 py-0.5 rounded border border-slate-700/50">POO</span>
-                            <span data-i18n="skills.soft.technicalment" class="skill-tag text-xs bg-slate-800 text-brand px-2 py-0.5 rounded border border-slate-700/50">Mentoría Técnica</span>
+                            <span class="skill-tag text-xs bg-slate-100 text-brand-deep dark:bg-slate-800 dark:text-brand px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700/50">C++</span>
+                            <span class="skill-tag text-xs bg-slate-100 text-brand-deep dark:bg-slate-800 dark:text-brand px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700/50">POO</span>
+                            <span data-i18n="skills.soft.technicalment" class="skill-tag text-xs bg-slate-100 text-brand-deep dark:bg-slate-800 dark:text-brand px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700/50">Mentoría Técnica</span>
                         </div>
                     </div>
                 </div>
@@ -311,31 +328,31 @@
                 <!-- Job 4 -->
                 <div class="relative flex flex-col md:flex-row gap-6 md:gap-10 items-start reveal">
                     <div class="md:w-5/12 md:text-right md:pr-10">
-                        <span class="inline-block bg-brand/15 text-brand text-xs font-bold px-3 py-1 rounded-full mb-2">02/2022 — 07/2022</span>
-                        <h3 data-i18n="exp.j4.title" class="text-white font-bold text-lg">Desarrollador Web</h3>
-                        <p data-i18n="exp.j4.company" class="text-slate-400 text-sm">Hospital Dr. Jesús García Coello IVSS</p>
+                        <span class="inline-block bg-brand/15 text-brand-deep dark:text-brand text-xs font-bold px-3 py-1 rounded-full mb-2">02/2022 — 07/2022</span>
+                        <h3 data-i18n="exp.j4.title" class="text-slate-900 dark:text-white font-bold text-lg">Desarrollador Web</h3>
+                        <p data-i18n="exp.j4.company" class="text-slate-600 dark:text-slate-400 text-sm">Hospital Dr. Jesús García Coello IVSS</p>
                     </div>
-                    <div class="md:flex absolute left-1/2 -translate-x-1/2 w-4 h-4 bg-brand rounded-full border-4 border-slate-900 z-10 timeline-dot hidden"></div>
+                    <div class="md:flex absolute left-1/2 -translate-x-1/2 w-4 h-4 bg-brand rounded-full border-4 border-slate-50 dark:border-slate-900 z-10 timeline-dot hidden"></div>
                     <div class="md:w-7/12 md:pl-10 space-y-3">
                         <div class="flex items-start gap-3">
-                            <i class="fas fa-check-circle text-brand mt-1 text-sm"></i>
-                            <p data-i18n-html="exp.j4.b1" class="text-slate-400 text-sm">Analicé <strong class="text-white">requerimientos de información</strong> para diseñar una solución a la medida, aplicando metodología de desarrollo iterativa alineada a las necesidades del hospital.</p>
+                            <i class="fas fa-check-circle text-brand-deep dark:text-brand mt-1 text-sm"></i>
+                            <p data-i18n-html="exp.j4.b1" class="text-slate-600 dark:text-slate-400 text-sm">Analicé <strong class="text-slate-900 dark:text-white">requerimientos de información</strong> para diseñar una solución a la medida, aplicando metodología de desarrollo iterativa alineada a las necesidades del hospital.</p>
                         </div>
                         <div class="flex items-start gap-3">
-                            <i class="fas fa-check-circle text-brand mt-1 text-sm"></i>
-                            <p data-i18n-html="exp.j4.b2" class="text-slate-400 text-sm">Desarrollé el sistema con <strong class="text-white">patrones MVC</strong> y paradigma orientado a objetos, asegurando código mantenible y escalable para futuras ampliaciones.</p>
+                            <i class="fas fa-check-circle text-brand-deep dark:text-brand mt-1 text-sm"></i>
+                            <p data-i18n-html="exp.j4.b2" class="text-slate-600 dark:text-slate-400 text-sm">Desarrollé el sistema con <strong class="text-slate-900 dark:text-white">patrones MVC</strong> y paradigma orientado a objetos, asegurando código mantenible y escalable para futuras ampliaciones.</p>
                         </div>
                         <div class="flex items-start gap-3">
-                            <i class="fas fa-check-circle text-brand mt-1 text-sm"></i>
-                            <p data-i18n-html="exp.j4.b3" class="text-slate-400 text-sm">Implementé la solución con <strong class="text-white">XAMPP</strong> y hosts virtuales, y capacité al equipo con charla introductoria y <strong class="text-white">manuales de usuario</strong> para adopción inmediata del sistema.</p>
+                            <i class="fas fa-check-circle text-brand-deep dark:text-brand mt-1 text-sm"></i>
+                            <p data-i18n-html="exp.j4.b3" class="text-slate-600 dark:text-slate-400 text-sm">Implementé la solución con <strong class="text-slate-900 dark:text-white">XAMPP</strong> y hosts virtuales, y capacité al equipo con charla introductoria y <strong class="text-slate-900 dark:text-white">manuales de usuario</strong> para adopción inmediata del sistema.</p>
                         </div>
                         <div class="flex flex-wrap gap-1.5 mt-3">
-                            <span class="skill-tag text-xs bg-slate-800 text-brand px-2 py-0.5 rounded border border-slate-700/50">PHP</span>
-                            <span class="skill-tag text-xs bg-slate-800 text-brand px-2 py-0.5 rounded border border-slate-700/50">MVC</span>
-                            <span class="skill-tag text-xs bg-slate-800 text-brand px-2 py-0.5 rounded border border-slate-700/50">POO</span>
-                            <span class="skill-tag text-xs bg-slate-800 text-brand px-2 py-0.5 rounded border border-slate-700/50">MySQL</span>
-                            <span class="skill-tag text-xs bg-slate-800 text-brand px-2 py-0.5 rounded border border-slate-700/50">XAMPP</span>
-                            <span class="skill-tag text-xs bg-slate-800 text-brand px-2 py-0.5 rounded border border-slate-700/50">Bootstrap</span>
+                            <span class="skill-tag text-xs bg-slate-100 text-brand-deep dark:bg-slate-800 dark:text-brand px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700/50">PHP</span>
+                            <span class="skill-tag text-xs bg-slate-100 text-brand-deep dark:bg-slate-800 dark:text-brand px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700/50">MVC</span>
+                            <span class="skill-tag text-xs bg-slate-100 text-brand-deep dark:bg-slate-800 dark:text-brand px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700/50">POO</span>
+                            <span class="skill-tag text-xs bg-slate-100 text-brand-deep dark:bg-slate-800 dark:text-brand px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700/50">MySQL</span>
+                            <span class="skill-tag text-xs bg-slate-100 text-brand-deep dark:bg-slate-800 dark:text-brand px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700/50">XAMPP</span>
+                            <span class="skill-tag text-xs bg-slate-100 text-brand-deep dark:bg-slate-800 dark:text-brand px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700/50">Bootstrap</span>
                         </div>
                     </div>
                 </div>
@@ -344,107 +361,107 @@
     </section>
 
     <!-- SKILLS -->
-    <section id="skills" class="py-20 sm:py-28 bg-slate-800">
+    <section id="skills" class="py-20 sm:py-28 bg-white dark:bg-slate-800">
         <div class="max-w-5xl mx-auto px-4 sm:px-6">
-            <p data-i18n="skills.label" class="text-brand font-semibold text-sm uppercase tracking-wider text-center mb-2 reveal">Tech Stack</p>
-            <h2 data-i18n="skills.heading" class="text-3xl sm:text-4xl font-bold text-white text-center mb-14 reveal">Skills</h2>
+            <p data-i18n="skills.label" class="text-brand-deep dark:text-brand font-semibold text-sm uppercase tracking-wider text-center mb-2 reveal">Tech Stack</p>
+            <h2 data-i18n="skills.heading" class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white text-center mb-14 reveal">Skills</h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                 <!-- Backend -->
-                <div class="bg-slate-900/60 border border-slate-700/50 rounded-xl p-5 reveal">
+                <div class="bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700/50 rounded-xl p-5 reveal">
                     <div class="flex items-center gap-3 mb-4">
-                        <div class="w-10 h-10 rounded-lg bg-brand/15 flex items-center justify-center"><i class="fas fa-code text-brand"></i></div>
-                        <h3 data-i18n="skills.cat1" class="text-white font-bold">Backend &amp; Languages</h3>
+                        <div class="w-10 h-10 rounded-lg bg-brand/15 flex items-center justify-center"><i class="fas fa-code text-brand-deep dark:text-brand"></i></div>
+                        <h3 data-i18n="skills.cat1" class="text-slate-900 dark:text-white font-bold">Backend &amp; Languages</h3>
                     </div>
                     <div class="flex flex-wrap gap-1.5">
-                        <span class="skill-tag text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700/50">C#</span>
-                        <span class="skill-tag text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700/50">.NET 8</span>
-                        <span class="skill-tag text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700/50">ASP.NET Core</span>
-                        <span class="skill-tag text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700/50">WinForms</span>
-                        <span class="skill-tag text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700/50">WCF</span>
-                        <span class="skill-tag text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700/50">PHP</span>
-                        <span class="skill-tag text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700/50">Laravel</span>
-                        <span class="skill-tag text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700/50">CodeIgniter</span>
-                        <span class="skill-tag text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700/50">C++</span>
+                        <span class="skill-tag text-xs bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700/50">C#</span>
+                        <span class="skill-tag text-xs bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700/50">.NET 8</span>
+                        <span class="skill-tag text-xs bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700/50">ASP.NET Core</span>
+                        <span class="skill-tag text-xs bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700/50">WinForms</span>
+                        <span class="skill-tag text-xs bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700/50">WCF</span>
+                        <span class="skill-tag text-xs bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700/50">PHP</span>
+                        <span class="skill-tag text-xs bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700/50">Laravel</span>
+                        <span class="skill-tag text-xs bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700/50">CodeIgniter</span>
+                        <span class="skill-tag text-xs bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700/50">C++</span>
                     </div>
                 </div>
                 <!-- Frontend -->
-                <div class="bg-slate-900/60 border border-slate-700/50 rounded-xl p-5 reveal">
+                <div class="bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700/50 rounded-xl p-5 reveal">
                     <div class="flex items-center gap-3 mb-4">
-                        <div class="w-10 h-10 rounded-lg bg-emerald-500/15 flex items-center justify-center"><i class="fas fa-paint-brush text-emerald-400"></i></div>
-                        <h3 data-i18n="skills.cat2" class="text-white font-bold">Frontend</h3>
+                        <div class="w-10 h-10 rounded-lg bg-emerald-500/15 flex items-center justify-center"><i class="fas fa-paint-brush text-emerald-600 dark:text-emerald-400"></i></div>
+                        <h3 data-i18n="skills.cat2" class="text-slate-900 dark:text-white font-bold">Frontend</h3>
                     </div>
                     <div class="flex flex-wrap gap-1.5">
-                        <span class="skill-tag text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700/50">HTML5</span>
-                        <span class="skill-tag text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700/50">CSS3</span>
-                        <span class="skill-tag text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700/50">JavaScript</span>
-                        <span class="skill-tag text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700/50">Bootstrap</span>
-                        <span class="skill-tag text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700/50">Tailwind CSS</span>
-                        <span class="skill-tag text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700/50">jQuery</span>
+                        <span class="skill-tag text-xs bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700/50">HTML5</span>
+                        <span class="skill-tag text-xs bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700/50">CSS3</span>
+                        <span class="skill-tag text-xs bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700/50">JavaScript</span>
+                        <span class="skill-tag text-xs bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700/50">Bootstrap</span>
+                        <span class="skill-tag text-xs bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700/50">Tailwind CSS</span>
+                        <span class="skill-tag text-xs bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700/50">jQuery</span>
                     </div>
                 </div>
                 <!-- Databases -->
-                <div class="bg-slate-900/60 border border-slate-700/50 rounded-xl p-5 reveal">
+                <div class="bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700/50 rounded-xl p-5 reveal">
                     <div class="flex items-center gap-3 mb-4">
-                        <div class="w-10 h-10 rounded-lg bg-cyan-500/15 flex items-center justify-center"><i class="fas fa-database text-cyan-400"></i></div>
-                        <h3 data-i18n="skills.cat3" class="text-white font-bold">Databases &amp; ORMs</h3>
+                        <div class="w-10 h-10 rounded-lg bg-cyan-500/15 flex items-center justify-center"><i class="fas fa-database text-cyan-600 dark:text-cyan-400"></i></div>
+                        <h3 data-i18n="skills.cat3" class="text-slate-900 dark:text-white font-bold">Databases &amp; ORMs</h3>
                     </div>
                     <div class="flex flex-wrap gap-1.5">
-                        <span class="skill-tag text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700/50">SQL Server</span>
-                        <span class="skill-tag text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700/50">PostgreSQL</span>
-                        <span class="skill-tag text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700/50">MySQL</span>
-                        <span class="skill-tag text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700/50">MariaDB</span>
-                        <span class="skill-tag text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700/50">Entity Framework</span>
-                        <span class="skill-tag text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700/50">Eloquent ORM</span>
-                        <span class="skill-tag text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700/50">Diagrama E-R</span>
+                        <span class="skill-tag text-xs bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700/50">SQL Server</span>
+                        <span class="skill-tag text-xs bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700/50">PostgreSQL</span>
+                        <span class="skill-tag text-xs bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700/50">MySQL</span>
+                        <span class="skill-tag text-xs bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700/50">MariaDB</span>
+                        <span class="skill-tag text-xs bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700/50">Entity Framework</span>
+                        <span class="skill-tag text-xs bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700/50">Eloquent ORM</span>
+                        <span class="skill-tag text-xs bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700/50">Diagrama E-R</span>
                     </div>
                 </div>
                 <!-- DevOps -->
-                <div class="bg-slate-900/60 border border-slate-700/50 rounded-xl p-5 reveal">
+                <div class="bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700/50 rounded-xl p-5 reveal">
                     <div class="flex items-center gap-3 mb-4">
-                        <div class="w-10 h-10 rounded-lg bg-purple-500/15 flex items-center justify-center"><i class="fas fa-cloud-upload-alt text-purple-400"></i></div>
-                        <h3 data-i18n="skills.cat4" class="text-white font-bold">DevOps &amp; Infra</h3>
+                        <div class="w-10 h-10 rounded-lg bg-purple-500/15 flex items-center justify-center"><i class="fas fa-cloud-upload-alt text-purple-600 dark:text-purple-400"></i></div>
+                        <h3 data-i18n="skills.cat4" class="text-slate-900 dark:text-white font-bold">DevOps &amp; Infra</h3>
                     </div>
                     <div class="flex flex-wrap gap-1.5">
-                        <span class="skill-tag text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700/50">GitHub Actions</span>
-                        <span class="skill-tag text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700/50">CI/CD</span>
-                        <span class="skill-tag text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700/50">IIS</span>
-                        <span class="skill-tag text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700/50">Nginx</span>
-                        <span class="skill-tag text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700/50">Apache</span>
-                        <span class="skill-tag text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700/50">XAMPP</span>
-                        <span class="skill-tag text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700/50">Git</span>
-                        <span class="skill-tag text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700/50">Ubuntu</span>
+                        <span class="skill-tag text-xs bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700/50">GitHub Actions</span>
+                        <span class="skill-tag text-xs bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700/50">CI/CD</span>
+                        <span class="skill-tag text-xs bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700/50">IIS</span>
+                        <span class="skill-tag text-xs bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700/50">Nginx</span>
+                        <span class="skill-tag text-xs bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700/50">Apache</span>
+                        <span class="skill-tag text-xs bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700/50">XAMPP</span>
+                        <span class="skill-tag text-xs bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700/50">Git</span>
+                        <span class="skill-tag text-xs bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700/50">Ubuntu</span>
                     </div>
                 </div>
                 <!-- Tools -->
-                <div class="bg-slate-900/60 border border-slate-700/50 rounded-xl p-5 reveal">
+                <div class="bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700/50 rounded-xl p-5 reveal">
                     <div class="flex items-center gap-3 mb-4">
-                        <div class="w-10 h-10 rounded-lg bg-amber-500/15 flex items-center justify-center"><i class="fas fa-tools text-amber-400"></i></div>
-                        <h3 data-i18n="skills.cat5" class="text-white font-bold">Tools &amp; IDEs</h3>
+                        <div class="w-10 h-10 rounded-lg bg-amber-500/15 flex items-center justify-center"><i class="fas fa-tools text-amber-600 dark:text-amber-400"></i></div>
+                        <h3 data-i18n="skills.cat5" class="text-slate-900 dark:text-white font-bold">Tools &amp; IDEs</h3>
                     </div>
                     <div class="flex flex-wrap gap-1.5">
-                        <span class="skill-tag text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700/50">Visual Studio</span>
-                        <span class="skill-tag text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700/50">DevExpress</span>
-                        <span class="skill-tag text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700/50">REST APIs</span>
-                        <span class="skill-tag text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700/50">SOAP/WCF</span>
-                        <span class="skill-tag text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700/50">Hikvision ISAPI</span>
-                        <span class="skill-tag text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700/50">OpenCode</span>
-                        <span class="skill-tag text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700/50">LLM</span>
+                        <span class="skill-tag text-xs bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700/50">Visual Studio</span>
+                        <span class="skill-tag text-xs bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700/50">DevExpress</span>
+                        <span class="skill-tag text-xs bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700/50">REST APIs</span>
+                        <span class="skill-tag text-xs bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700/50">SOAP/WCF</span>
+                        <span class="skill-tag text-xs bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700/50">Hikvision ISAPI</span>
+                        <span class="skill-tag text-xs bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700/50">OpenCode</span>
+                        <span class="skill-tag text-xs bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700/50">LLM</span>
                     </div>
                 </div>
                 <!-- Soft Skills + Certification -->
-                <div class="bg-slate-900/60 border border-slate-700/50 rounded-xl p-5 reveal">
+                <div class="bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700/50 rounded-xl p-5 reveal">
                     <div class="flex items-center gap-3 mb-4">
-                        <div class="w-10 h-10 rounded-lg bg-rose-500/15 flex items-center justify-center"><i class="fas fa-star text-rose-400"></i></div>
-                        <h3 data-i18n="skills.cat6" class="text-white font-bold">Soft Skills</h3>
+                        <div class="w-10 h-10 rounded-lg bg-rose-500/15 flex items-center justify-center"><i class="fas fa-star text-rose-600 dark:text-rose-400"></i></div>
+                        <h3 data-i18n="skills.cat6" class="text-slate-900 dark:text-white font-bold">Soft Skills</h3>
                     </div>
                     <div class="flex flex-wrap gap-1.5">
-                        <span data-i18n="skills.soft.english" class="skill-tag text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700/50">Inglés Técnico</span>
-                        <span data-i18n="skills.soft.mentoring" class="skill-tag text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700/50">Mentoría</span>
-                        <span data-i18n="skills.soft.selfmgmt" class="skill-tag text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700/50">Autogestión</span>
-                        <span data-i18n="skills.soft.problemsolve" class="skill-tag text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700/50">Resolución de Problemas</span>
-                        <span data-i18n="skills.soft.async" class="skill-tag text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700/50">Comunicación Asíncrona</span>
-                        <span data-i18n="skills.soft.priority" class="skill-tag text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700/50">Priorización de Tareas</span>
-                        <span data-i18n="skills.soft.docs" class="skill-tag text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700/50">Documentación Técnica</span>
+                        <span data-i18n="skills.soft.english" class="skill-tag text-xs bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700/50">Inglés Técnico</span>
+                        <span data-i18n="skills.soft.mentoring" class="skill-tag text-xs bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700/50">Mentoría</span>
+                        <span data-i18n="skills.soft.selfmgmt" class="skill-tag text-xs bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700/50">Autogestión</span>
+                        <span data-i18n="skills.soft.problemsolve" class="skill-tag text-xs bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700/50">Resolución de Problemas</span>
+                        <span data-i18n="skills.soft.async" class="skill-tag text-xs bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700/50">Comunicación Asíncrona</span>
+                        <span data-i18n="skills.soft.priority" class="skill-tag text-xs bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700/50">Priorización de Tareas</span>
+                        <span data-i18n="skills.soft.docs" class="skill-tag text-xs bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700/50">Documentación Técnica</span>
                     </div>
                 </div>
             </div>
@@ -452,21 +469,21 @@
     </section>
 
     <!-- EDUCACIÓN & CERTIFICACIONES -->
-    <section id="education" class="py-20 sm:py-28 bg-slate-900">
+    <section id="education" class="py-20 sm:py-28 bg-slate-50 dark:bg-slate-900">
         <div class="max-w-5xl mx-auto px-4 sm:px-6">
-            <p data-i18n="edu.label" class="text-brand font-semibold text-sm uppercase tracking-wider text-center mb-2 reveal">Formación</p>
-            <h2 data-i18n-html="edu.heading" class="text-3xl sm:text-4xl font-bold text-white text-center mb-14 reveal">Educación &amp; Certificaciones</h2>
+            <p data-i18n="edu.label" class="text-brand-deep dark:text-brand font-semibold text-sm uppercase tracking-wider text-center mb-2 reveal">Formación</p>
+            <h2 data-i18n-html="edu.heading" class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white text-center mb-14 reveal">Educación &amp; Certificaciones</h2>
 
             <!-- Grado universitario -->
-            <div class="bg-slate-800 border border-slate-700/50 rounded-2xl p-6 sm:p-8 mb-8 reveal max-w-3xl mx-auto">
+            <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700/50 rounded-2xl p-6 sm:p-8 mb-8 reveal max-w-3xl mx-auto">
                 <div class="flex items-start gap-4">
                     <div class="w-12 h-12 rounded-xl bg-brand/15 flex items-center justify-center flex-shrink-0 mt-0.5">
-                        <i class="fas fa-graduation-cap text-brand text-xl"></i>
+                        <i class="fas fa-graduation-cap text-brand-deep dark:text-brand text-xl"></i>
                     </div>
                     <div>
-                        <h3 data-i18n="edu.degree.title" class="text-white font-bold text-xl mb-1">Ingeniería de Sistemas</h3>
-                        <p data-i18n="edu.degree.school" class="text-brand font-medium text-sm mb-3">UNEFA · Universidad Nacional Experimental Politécnica de la Fuerza Armada</p>
-                        <p data-i18n="edu.degree.desc" class="text-slate-400 text-sm leading-relaxed">
+                        <h3 data-i18n="edu.degree.title" class="text-slate-900 dark:text-white font-bold text-xl mb-1">Ingeniería de Sistemas</h3>
+                        <p data-i18n="edu.degree.school" class="text-brand-deep dark:text-brand font-medium text-sm mb-3">UNEFA · Universidad Nacional Experimental Politécnica de la Fuerza Armada</p>
+                        <p data-i18n="edu.degree.desc" class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
                             Formación en programación estructurada y orientada a objetos, bases de datos, desarrollo de sistemas de información y metodologías de ingeniería de software.
                         </p>
                     </div>
@@ -476,21 +493,21 @@
             <!-- Certificaciones -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 <!-- EFSET -->
-                <div class="bg-slate-800 border border-slate-700/50 hover:border-brand/40 rounded-xl p-5 reveal transition-all duration-300">
+                <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700/50 hover:border-brand/40 rounded-xl p-5 reveal transition-all duration-300">
                     <div class="flex items-center gap-3 mb-3">
                         <div class="w-10 h-10 rounded-lg bg-cyan-500/15 flex items-center justify-center flex-shrink-0">
-                            <i class="fas fa-language text-cyan-400"></i>
+                            <i class="fas fa-language text-cyan-600 dark:text-cyan-400"></i>
                         </div>
                         <div>
-                            <h4 data-i18n-html="cert.efset" class="text-white font-semibold text-sm leading-tight">EF SET<br>C1 Advanced</h4>
+                            <h4 data-i18n-html="cert.efset" class="text-slate-900 dark:text-white font-semibold text-sm leading-tight">EF SET<br>C1 Advanced</h4>
                         </div>
                     </div>
                     <div class="space-y-1.5 text-sm">
-                        <div class="flex justify-between text-slate-400">
-                            <span data-i18n="cert.efset.reading">Reading</span><span class="text-cyan-400 font-semibold">C1</span>
+                        <div class="flex justify-between text-slate-600 dark:text-slate-400">
+                            <span data-i18n="cert.efset.reading">Reading</span><span class="text-cyan-600 dark:text-cyan-400 font-semibold">C1</span>
                         </div>
-                        <div class="flex justify-between text-slate-400">
-                            <span data-i18n="cert.efset.proficiency">Speaking</span><span class="text-slate-400">Professional Working</span>
+                        <div class="flex justify-between text-slate-600 dark:text-slate-400">
+                            <span data-i18n="cert.efset.proficiency">Speaking</span><span class="text-slate-600 dark:text-slate-400">Professional Working</span>
                         </div>
                     </div>
                     <p class="text-slate-500 text-xs mt-3 flex items-center gap-1">
@@ -499,17 +516,17 @@
                 </div>
 
                 <!-- PHP Sololearn -->
-                <div class="bg-slate-800 border border-slate-700/50 hover:border-brand/40 rounded-xl p-5 reveal transition-all duration-300">
+                <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700/50 hover:border-brand/40 rounded-xl p-5 reveal transition-all duration-300">
                     <div class="flex items-center gap-3 mb-3">
                         <div class="w-10 h-10 rounded-lg bg-purple-500/15 flex items-center justify-center flex-shrink-0">
-                            <i class="fab fa-php text-purple-400 text-xl"></i>
+                            <i class="fab fa-php text-purple-600 dark:text-purple-400 text-xl"></i>
                         </div>
-                        <h4 data-i18n="cert.php" class="text-white font-semibold text-sm">PHP Course</h4>
+                        <h4 data-i18n="cert.php" class="text-slate-900 dark:text-white font-semibold text-sm">PHP Course</h4>
                     </div>
-                    <p class="text-slate-400 text-xs mb-2">Sololearn</p>
+                    <p class="text-slate-600 dark:text-slate-400 text-xs mb-2">Sololearn</p>
                     <div class="flex flex-wrap gap-1.5 mb-3">
-                        <span data-i18n="cert.tag.programming" class="skill-tag text-xs bg-slate-900 text-slate-400 px-2 py-0.5 rounded border border-slate-700/50">Programación</span>
-                        <span data-i18n="cert.tag.webdev" class="skill-tag text-xs bg-slate-900 text-slate-400 px-2 py-0.5 rounded border border-slate-700/50">Desarrollo Web</span>
+                        <span data-i18n="cert.tag.programming" class="skill-tag text-xs bg-slate-100 text-slate-600 dark:bg-slate-900 dark:text-slate-400 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700/50">Programación</span>
+                        <span data-i18n="cert.tag.webdev" class="skill-tag text-xs bg-slate-100 text-slate-600 dark:bg-slate-900 dark:text-slate-400 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700/50">Desarrollo Web</span>
                     </div>
                     <p class="text-slate-500 text-xs flex items-center gap-1">
                         <i class="fas fa-calendar-alt text-slate-600"></i> abr 2021
@@ -517,17 +534,17 @@
                 </div>
 
                 <!-- SQL Sololearn -->
-                <div class="bg-slate-800 border border-slate-700/50 hover:border-brand/40 rounded-xl p-5 reveal transition-all duration-300">
+                <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700/50 hover:border-brand/40 rounded-xl p-5 reveal transition-all duration-300">
                     <div class="flex items-center gap-3 mb-3">
                         <div class="w-10 h-10 rounded-lg bg-cyan-500/15 flex items-center justify-center flex-shrink-0">
-                            <i class="fas fa-database text-cyan-400"></i>
+                            <i class="fas fa-database text-cyan-600 dark:text-cyan-400"></i>
                         </div>
-                        <h4 data-i18n="cert.sql" class="text-white font-semibold text-sm">SQL Fundamentals</h4>
+                        <h4 data-i18n="cert.sql" class="text-slate-900 dark:text-white font-semibold text-sm">SQL Fundamentals</h4>
                     </div>
-                    <p class="text-slate-400 text-xs mb-2">Sololearn</p>
+                    <p class="text-slate-600 dark:text-slate-400 text-xs mb-2">Sololearn</p>
                     <div class="flex flex-wrap gap-1.5 mb-3">
-                        <span data-i18n="cert.tag.sql" class="skill-tag text-xs bg-slate-900 text-slate-400 px-2 py-0.5 rounded border border-slate-700/50">SQL</span>
-                        <span data-i18n="cert.tag.database" class="skill-tag text-xs bg-slate-900 text-slate-400 px-2 py-0.5 rounded border border-slate-700/50">Base de Datos</span>
+                        <span data-i18n="cert.tag.sql" class="skill-tag text-xs bg-slate-100 text-slate-600 dark:bg-slate-900 dark:text-slate-400 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700/50">SQL</span>
+                        <span data-i18n="cert.tag.database" class="skill-tag text-xs bg-slate-100 text-slate-600 dark:bg-slate-900 dark:text-slate-400 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700/50">Base de Datos</span>
                     </div>
                     <p class="text-slate-500 text-xs flex items-center gap-1">
                         <i class="fas fa-calendar-alt text-slate-600"></i> abr 2020
@@ -535,16 +552,16 @@
                 </div>
 
                 <!-- Java Sololearn -->
-                <div class="bg-slate-800 border border-slate-700/50 hover:border-brand/40 rounded-xl p-5 reveal transition-all duration-300">
+                <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700/50 hover:border-brand/40 rounded-xl p-5 reveal transition-all duration-300">
                     <div class="flex items-center gap-3 mb-3">
                         <div class="w-10 h-10 rounded-lg bg-amber-500/15 flex items-center justify-center flex-shrink-0">
-                            <i class="fab fa-java text-amber-400 text-xl"></i>
+                            <i class="fab fa-java text-amber-600 dark:text-amber-400 text-xl"></i>
                         </div>
-                        <h4 data-i18n="cert.java" class="text-white font-semibold text-sm">Java Tutorial</h4>
+                        <h4 data-i18n="cert.java" class="text-slate-900 dark:text-white font-semibold text-sm">Java Tutorial</h4>
                     </div>
-                    <p class="text-slate-400 text-xs mb-2">Sololearn</p>
+                    <p class="text-slate-600 dark:text-slate-400 text-xs mb-2">Sololearn</p>
                     <div class="flex flex-wrap gap-1.5 mb-3">
-                        <span data-i18n="cert.tag.programming" class="skill-tag text-xs bg-slate-900 text-slate-400 px-2 py-0.5 rounded border border-slate-700/50">Programación</span>
+                        <span data-i18n="cert.tag.programming" class="skill-tag text-xs bg-slate-100 text-slate-600 dark:bg-slate-900 dark:text-slate-400 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700/50">Programación</span>
                     </div>
                     <p class="text-slate-500 text-xs flex items-center gap-1">
                         <i class="fas fa-calendar-alt text-slate-600"></i> abr 2020
@@ -552,16 +569,16 @@
                 </div>
 
                 <!-- Google Actívate -->
-                <div class="bg-slate-800 border border-slate-700/50 hover:border-brand/40 rounded-xl p-5 reveal transition-all duration-300">
+                <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700/50 hover:border-brand/40 rounded-xl p-5 reveal transition-all duration-300">
                     <div class="flex items-center gap-3 mb-3">
                         <div class="w-10 h-10 rounded-lg bg-emerald-500/15 flex items-center justify-center flex-shrink-0">
-                            <i class="fas fa-mobile-alt text-emerald-400"></i>
+                            <i class="fas fa-mobile-alt text-emerald-600 dark:text-emerald-400"></i>
                         </div>
-                        <h4 data-i18n="cert.movil" class="text-white font-semibold text-sm">Desarrollo de Apps Móviles</h4>
+                        <h4 data-i18n="cert.movil" class="text-slate-900 dark:text-white font-semibold text-sm">Desarrollo de Apps Móviles</h4>
                     </div>
-                    <p class="text-slate-400 text-xs mb-2">Google Actívate</p>
+                    <p class="text-slate-600 dark:text-slate-400 text-xs mb-2">Google Actívate</p>
                     <div class="flex flex-wrap gap-1.5 mb-3">
-                        <span data-i18n="cert.tag.programming" class="skill-tag text-xs bg-slate-900 text-slate-400 px-2 py-0.5 rounded border border-slate-700/50">Programación</span>
+                        <span data-i18n="cert.tag.programming" class="skill-tag text-xs bg-slate-100 text-slate-600 dark:bg-slate-900 dark:text-slate-400 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700/50">Programación</span>
                     </div>
                     <p class="text-slate-500 text-xs flex items-center gap-1">
                         <i class="fas fa-calendar-alt text-slate-600"></i> jun 2020
@@ -569,16 +586,16 @@
                 </div>
 
                 <!-- Coursera -->
-                <div class="bg-slate-800 border border-slate-700/50 hover:border-brand/40 rounded-xl p-5 reveal transition-all duration-300">
+                <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700/50 hover:border-brand/40 rounded-xl p-5 reveal transition-all duration-300">
                     <div class="flex items-center gap-3 mb-3">
                         <div class="w-10 h-10 rounded-lg bg-rose-500/15 flex items-center justify-center flex-shrink-0">
-                            <i class="fas fa-microphone text-rose-400"></i>
+                            <i class="fas fa-microphone text-rose-600 dark:text-rose-400"></i>
                         </div>
-                        <h4 data-i18n="cert.coursera" class="text-white font-semibold text-sm">Cómo Hablar Bien en Público</h4>
+                        <h4 data-i18n="cert.coursera" class="text-slate-900 dark:text-white font-semibold text-sm">Cómo Hablar Bien en Público</h4>
                     </div>
-                    <p class="text-slate-400 text-xs mb-2">Coursera</p>
+                    <p class="text-slate-600 dark:text-slate-400 text-xs mb-2">Coursera</p>
                     <div class="flex flex-wrap gap-1.5 mb-3">
-                        <span data-i18n="cert.tag.communication" class="skill-tag text-xs bg-slate-900 text-slate-400 px-2 py-0.5 rounded border border-slate-700/50">Comunicación</span>
+                        <span data-i18n="cert.tag.communication" class="skill-tag text-xs bg-slate-100 text-slate-600 dark:bg-slate-900 dark:text-slate-400 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700/50">Comunicación</span>
                     </div>
                     <p class="text-slate-500 text-xs flex items-center gap-1">
                         <i class="fas fa-calendar-alt text-slate-600"></i> jul 2020
@@ -589,143 +606,143 @@
     </section>
 
     <!-- PROYECTOS -->
-    <section id="projects" class="py-20 sm:py-28 bg-slate-900">
+    <section id="projects" class="py-20 sm:py-28 bg-slate-50 dark:bg-slate-900">
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
-            <p data-i18n="proj.label" class="text-brand font-semibold text-sm uppercase tracking-wider text-center mb-2 reveal">Portafolio</p>
-            <h2 data-i18n="proj.heading" class="text-3xl sm:text-4xl font-bold text-white text-center mb-14 reveal">Casos de Estudio</h2>
+            <p data-i18n="proj.label" class="text-brand-deep dark:text-brand font-semibold text-sm uppercase tracking-wider text-center mb-2 reveal">Portafolio</p>
+            <h2 data-i18n="proj.heading" class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white text-center mb-14 reveal">Casos de Estudio</h2>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
 
                 <!-- Project 1 -->
-                <div class="bg-slate-800 border border-slate-700/50 rounded-2xl overflow-hidden group hover:border-brand/50 transition-all duration-300 reveal flex flex-col">
+                <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700/50 rounded-2xl overflow-hidden group hover:border-brand/50 transition-all duration-300 reveal flex flex-col">
                     <div class="h-48 overflow-hidden">
                         <img src="assets/img/projects/proyecto-1.jpg" alt="Sistema de Despliegue ERP" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                     </div>
                     <div class="p-5 flex flex-col flex-grow">
-                        <span class="text-brand text-xs font-bold uppercase tracking-wider mb-1" data-i18n="proj.p1.badge">DevOps &middot; CI/CD</span>
-                        <h3 data-i18n="proj.p1.title" class="text-white font-bold text-lg mb-3">Sistema Centralizado de Despliegue</h3>
-                        <div class="space-y-3 text-sm text-slate-400 flex-grow">
-                            <div data-i18n-html="proj.p1.problem"><span class="text-amber-400 font-semibold">Problema:</span> 40+ sucursales requerían actualizaciones manuales de software, causando inconsistencias y horas de downtime.</div>
-                            <div data-i18n-html="proj.p1.process"><span class="text-brand font-semibold">Proceso:</span> Arquitectura cliente-servidor con WCF, pipeline CI/CD, actualizador incremental automático.</div>
-                            <div data-i18n-html="proj.p1.result"><span class="text-emerald-400 font-semibold">Resultado:</span> Deployments simultáneos en 40+ sucursales. Tiempo de actualización: de 4 horas a 5 minutos.</div>
+                        <span class="text-brand-deep dark:text-brand text-xs font-bold uppercase tracking-wider mb-1" data-i18n="proj.p1.badge">DevOps &middot; CI/CD</span>
+                        <h3 data-i18n="proj.p1.title" class="text-slate-900 dark:text-white font-bold text-lg mb-3">Sistema Centralizado de Despliegue</h3>
+                        <div class="space-y-3 text-sm text-slate-600 dark:text-slate-400 flex-grow">
+                            <div data-i18n-html="proj.p1.problem"><span class="text-amber-600 dark:text-amber-400 font-semibold">Problema:</span> 40+ sucursales requerían actualizaciones manuales de software, causando inconsistencias y horas de downtime.</div>
+                            <div data-i18n-html="proj.p1.process"><span class="text-brand-deep dark:text-brand font-semibold">Proceso:</span> Arquitectura cliente-servidor con WCF, pipeline CI/CD, actualizador incremental automático.</div>
+                            <div data-i18n-html="proj.p1.result"><span class="text-emerald-600 dark:text-emerald-400 font-semibold">Resultado:</span> Deployments simultáneos en 40+ sucursales. Tiempo de actualización: de 4 horas a 5 minutos.</div>
                         </div>
                         <div class="flex flex-wrap gap-1.5 mt-4">
-                            <span class="skill-tag text-xs bg-slate-900 text-brand px-2 py-0.5 rounded">WCF</span>
-                            <span class="skill-tag text-xs bg-slate-900 text-brand px-2 py-0.5 rounded">WinForms</span>
-                            <span class="skill-tag text-xs bg-slate-900 text-brand px-2 py-0.5 rounded">SQL Server</span>
-                            <span class="skill-tag text-xs bg-slate-900 text-brand px-2 py-0.5 rounded">IIS</span>
+                            <span class="skill-tag text-xs bg-slate-100 text-brand-deep dark:bg-slate-900 dark:text-brand px-2 py-0.5 rounded">WCF</span>
+                            <span class="skill-tag text-xs bg-slate-100 text-brand-deep dark:bg-slate-900 dark:text-brand px-2 py-0.5 rounded">WinForms</span>
+                            <span class="skill-tag text-xs bg-slate-100 text-brand-deep dark:bg-slate-900 dark:text-brand px-2 py-0.5 rounded">SQL Server</span>
+                            <span class="skill-tag text-xs bg-slate-100 text-brand-deep dark:bg-slate-900 dark:text-brand px-2 py-0.5 rounded">IIS</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- Project 2 -->
-                <div class="bg-slate-800 border border-slate-700/50 rounded-2xl overflow-hidden group hover:border-brand/50 transition-all duration-300 reveal flex flex-col">
+                <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700/50 rounded-2xl overflow-hidden group hover:border-brand/50 transition-all duration-300 reveal flex flex-col">
                     <div class="h-48 overflow-hidden">
                         <img src="assets/img/projects/proyecto-2.jpg" alt="Módulo de Precios API AIMS" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                     </div>
                     <div class="p-5 flex flex-col flex-grow">
-                        <span class="text-brand text-xs font-bold uppercase tracking-wider mb-1" data-i18n="proj.p2.badge">Integración &middot; API</span>
-                        <h3 data-i18n="proj.p2.title" class="text-white font-bold text-lg mb-3">Actualización de Precios con API AIMS</h3>
-                        <div class="space-y-3 text-sm text-slate-400 flex-grow">
-                            <div data-i18n-html="proj.p2.problem"><span class="text-amber-400 font-semibold">Problema:</span> Actualización manual de precios en etiquetas electrónicas para +10,000 productos, propensa a errores.</div>
-                            <div data-i18n-html="proj.p2.process"><span class="text-brand font-semibold">Proceso:</span> Integración con API REST de AIMS, módulo batch en WinForms, sincronización con SQL Server.</div>
-                            <div data-i18n-html="proj.p2.result"><span class="text-emerald-400 font-semibold">Resultado:</span> +10,000 artículos actualizados en tiempo real. 0% margen de error. Proceso manual eliminado.</div>
+                        <span class="text-brand-deep dark:text-brand text-xs font-bold uppercase tracking-wider mb-1" data-i18n="proj.p2.badge">Integración &middot; API</span>
+                        <h3 data-i18n="proj.p2.title" class="text-slate-900 dark:text-white font-bold text-lg mb-3">Actualización de Precios con API AIMS</h3>
+                        <div class="space-y-3 text-sm text-slate-600 dark:text-slate-400 flex-grow">
+                            <div data-i18n-html="proj.p2.problem"><span class="text-amber-600 dark:text-amber-400 font-semibold">Problema:</span> Actualización manual de precios en etiquetas electrónicas para +10,000 productos, propensa a errores.</div>
+                            <div data-i18n-html="proj.p2.process"><span class="text-brand-deep dark:text-brand font-semibold">Proceso:</span> Integración con API REST de AIMS, módulo batch en WinForms, sincronización con SQL Server.</div>
+                            <div data-i18n-html="proj.p2.result"><span class="text-emerald-600 dark:text-emerald-400 font-semibold">Resultado:</span> +10,000 artículos actualizados en tiempo real. 0% margen de error. Proceso manual eliminado.</div>
                         </div>
                         <div class="flex flex-wrap gap-1.5 mt-4">
-                            <span class="skill-tag text-xs bg-slate-900 text-brand px-2 py-0.5 rounded">C#</span>
-                            <span class="skill-tag text-xs bg-slate-900 text-brand px-2 py-0.5 rounded">WinForms</span>
-                            <span class="skill-tag text-xs bg-slate-900 text-brand px-2 py-0.5 rounded">REST API</span>
-                            <span class="skill-tag text-xs bg-slate-900 text-brand px-2 py-0.5 rounded">SQL Server</span>
+                            <span class="skill-tag text-xs bg-slate-100 text-brand-deep dark:bg-slate-900 dark:text-brand px-2 py-0.5 rounded">C#</span>
+                            <span class="skill-tag text-xs bg-slate-100 text-brand-deep dark:bg-slate-900 dark:text-brand px-2 py-0.5 rounded">WinForms</span>
+                            <span class="skill-tag text-xs bg-slate-100 text-brand-deep dark:bg-slate-900 dark:text-brand px-2 py-0.5 rounded">REST API</span>
+                            <span class="skill-tag text-xs bg-slate-100 text-brand-deep dark:bg-slate-900 dark:text-brand px-2 py-0.5 rounded">SQL Server</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- Project 3 -->
-                <div class="bg-slate-800 border border-slate-700/50 rounded-2xl overflow-hidden group hover:border-brand/50 transition-all duration-300 reveal flex flex-col">
+                <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700/50 rounded-2xl overflow-hidden group hover:border-brand/50 transition-all duration-300 reveal flex flex-col">
                     <div class="h-48 overflow-hidden">
                         <img src="assets/img/projects/proyecto-3.jpg" alt="Sistema de Nómina Biométrico" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                     </div>
                     <div class="p-5 flex flex-col flex-grow">
-                        <span class="text-brand text-xs font-bold uppercase tracking-wider mb-1" data-i18n="proj.p3.badge">Hardware &middot; SDK</span>
-                        <h3 data-i18n="proj.p3.title" class="text-white font-bold text-lg mb-3">Nómina + Integración Biométrica Hikvision</h3>
-                        <div class="space-y-3 text-sm text-slate-400 flex-grow">
-                            <div data-i18n-html="proj.p3.problem"><span class="text-amber-400 font-semibold">Problema:</span> Registro manual de asistencia y cálculo de horas/hombre para nómina, sujeto a errores y fraudes.</div>
-                            <div data-i18n-html="proj.p3.process"><span class="text-brand font-semibold">Proceso:</span> Integración de dispositivos Hikvision vía ISAPI/.NET SDK. Lógica de nómina adaptada a LOTTT venezolana.</div>
-                            <div data-i18n-html="proj.p3.result"><span class="text-emerald-400 font-semibold">Resultado:</span> Automatización completa del registro. Cálculo de nómina: de días a minutos. Cumplimiento legal verificado.</div>
+                        <span class="text-brand-deep dark:text-brand text-xs font-bold uppercase tracking-wider mb-1" data-i18n="proj.p3.badge">Hardware &middot; SDK</span>
+                        <h3 data-i18n="proj.p3.title" class="text-slate-900 dark:text-white font-bold text-lg mb-3">Nómina + Integración Biométrica Hikvision</h3>
+                        <div class="space-y-3 text-sm text-slate-600 dark:text-slate-400 flex-grow">
+                            <div data-i18n-html="proj.p3.problem"><span class="text-amber-600 dark:text-amber-400 font-semibold">Problema:</span> Registro manual de asistencia y cálculo de horas/hombre para nómina, sujeto a errores y fraudes.</div>
+                            <div data-i18n-html="proj.p3.process"><span class="text-brand-deep dark:text-brand font-semibold">Proceso:</span> Integración de dispositivos Hikvision vía ISAPI/.NET SDK. Lógica de nómina adaptada a LOTTT venezolana.</div>
+                            <div data-i18n-html="proj.p3.result"><span class="text-emerald-600 dark:text-emerald-400 font-semibold">Resultado:</span> Automatización completa del registro. Cálculo de nómina: de días a minutos. Cumplimiento legal verificado.</div>
                         </div>
                         <div class="flex flex-wrap gap-1.5 mt-4">
-                            <span class="skill-tag text-xs bg-slate-900 text-brand px-2 py-0.5 rounded">C#</span>
-                            <span class="skill-tag text-xs bg-slate-900 text-brand px-2 py-0.5 rounded">.NET SDK</span>
-                            <span class="skill-tag text-xs bg-slate-900 text-brand px-2 py-0.5 rounded">WinForms</span>
-                            <span class="skill-tag text-xs bg-slate-900 text-brand px-2 py-0.5 rounded">SQL Server</span>
-                            <span class="skill-tag text-xs bg-slate-900 text-brand px-2 py-0.5 rounded">ISAPI</span>
+                            <span class="skill-tag text-xs bg-slate-100 text-brand-deep dark:bg-slate-900 dark:text-brand px-2 py-0.5 rounded">C#</span>
+                            <span class="skill-tag text-xs bg-slate-100 text-brand-deep dark:bg-slate-900 dark:text-brand px-2 py-0.5 rounded">.NET SDK</span>
+                            <span class="skill-tag text-xs bg-slate-100 text-brand-deep dark:bg-slate-900 dark:text-brand px-2 py-0.5 rounded">WinForms</span>
+                            <span class="skill-tag text-xs bg-slate-100 text-brand-deep dark:bg-slate-900 dark:text-brand px-2 py-0.5 rounded">SQL Server</span>
+                            <span class="skill-tag text-xs bg-slate-100 text-brand-deep dark:bg-slate-900 dark:text-brand px-2 py-0.5 rounded">ISAPI</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- Project 4: enigmaweb.cl -->
-                <div class="bg-slate-800 border border-slate-700/50 rounded-2xl overflow-hidden group hover:border-brand/50 transition-all duration-300 reveal flex flex-col">
+                <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700/50 rounded-2xl overflow-hidden group hover:border-brand/50 transition-all duration-300 reveal flex flex-col">
                     <div class="h-48 overflow-hidden">
                         <img src="assets/img/projects/proyecto-4.jpg" alt="EnigmaWeb - Plataforma de Cifrado" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                     </div>
                     <div class="p-5 flex flex-col flex-grow">
-                        <span class="text-brand text-xs font-bold uppercase tracking-wider mb-1" data-i18n="proj.p4.badge">Seguridad &middot; Cifrado</span>
-                        <h3 data-i18n="proj.p4.title" class="text-white font-bold text-lg mb-3">EnigmaWeb — Plataforma de Cifrado</h3>
-                        <div class="space-y-3 text-sm text-slate-400 flex-grow">
-                            <div data-i18n-html="proj.p4.problem"><span class="text-amber-400 font-semibold">Problema:</span> Usuarios y organizaciones necesitaban proteger información sensible sin depender de servicios externos ni exponer datos a terceros.</div>
-                            <div data-i18n-html="proj.p4.process"><span class="text-brand font-semibold">Proceso:</span> Desarrollo de plataforma exclusiva de cifrado de textos con PHP CodeIgniter (MVC) + MySQL. Autenticación segura, panel de administración y gestión de datos cifrados.</div>
-                            <div data-i18n-html="proj.p4.result"><span class="text-emerald-400 font-semibold">Resultado:</span> Plataforma única en su tipo que administra información sensible de forma segura. Acceso controlado, cifrado extremo a extremo sin dependencia de APIs externas.</div>
+                        <span class="text-brand-deep dark:text-brand text-xs font-bold uppercase tracking-wider mb-1" data-i18n="proj.p4.badge">Seguridad &middot; Cifrado</span>
+                        <h3 data-i18n="proj.p4.title" class="text-slate-900 dark:text-white font-bold text-lg mb-3">EnigmaWeb — Plataforma de Cifrado</h3>
+                        <div class="space-y-3 text-sm text-slate-600 dark:text-slate-400 flex-grow">
+                            <div data-i18n-html="proj.p4.problem"><span class="text-amber-600 dark:text-amber-400 font-semibold">Problema:</span> Usuarios y organizaciones necesitaban proteger información sensible sin depender de servicios externos ni exponer datos a terceros.</div>
+                            <div data-i18n-html="proj.p4.process"><span class="text-brand-deep dark:text-brand font-semibold">Proceso:</span> Desarrollo de plataforma exclusiva de cifrado de textos con PHP CodeIgniter (MVC) + MySQL. Autenticación segura, panel de administración y gestión de datos cifrados.</div>
+                            <div data-i18n-html="proj.p4.result"><span class="text-emerald-600 dark:text-emerald-400 font-semibold">Resultado:</span> Plataforma única en su tipo que administra información sensible de forma segura. Acceso controlado, cifrado extremo a extremo sin dependencia de APIs externas.</div>
                         </div>
                         <div class="flex flex-wrap gap-1.5 mt-4">
-                            <span class="skill-tag text-xs bg-slate-900 text-brand px-2 py-0.5 rounded">PHP</span>
-                            <span class="skill-tag text-xs bg-slate-900 text-brand px-2 py-0.5 rounded">CodeIgniter</span>
-                            <span class="skill-tag text-xs bg-slate-900 text-brand px-2 py-0.5 rounded">MVC</span>
-                            <span class="skill-tag text-xs bg-slate-900 text-brand px-2 py-0.5 rounded">MySQL</span>
-                            <span class="skill-tag text-xs bg-slate-900 text-brand px-2 py-0.5 rounded">Cifrado</span>
+                            <span class="skill-tag text-xs bg-slate-100 text-brand-deep dark:bg-slate-900 dark:text-brand px-2 py-0.5 rounded">PHP</span>
+                            <span class="skill-tag text-xs bg-slate-100 text-brand-deep dark:bg-slate-900 dark:text-brand px-2 py-0.5 rounded">CodeIgniter</span>
+                            <span class="skill-tag text-xs bg-slate-100 text-brand-deep dark:bg-slate-900 dark:text-brand px-2 py-0.5 rounded">MVC</span>
+                            <span class="skill-tag text-xs bg-slate-100 text-brand-deep dark:bg-slate-900 dark:text-brand px-2 py-0.5 rounded">MySQL</span>
+                            <span class="skill-tag text-xs bg-slate-100 text-brand-deep dark:bg-slate-900 dark:text-brand px-2 py-0.5 rounded">Cifrado</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- Project 5: MiaPizza -->
-                <div class="bg-slate-800 border border-slate-700/50 rounded-2xl overflow-hidden group hover:border-brand/50 transition-all duration-300 reveal flex flex-col">
+                <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700/50 rounded-2xl overflow-hidden group hover:border-brand/50 transition-all duration-300 reveal flex flex-col">
                     <div class="h-48 overflow-hidden">
                         <img src="assets/img/projects/proyecto-5.jpg" alt="MiaPizza - Sistema de Pedidos" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                     </div>
                     <div class="p-5 flex flex-col flex-grow">
-                        <span class="text-brand text-xs font-bold uppercase tracking-wider mb-1" data-i18n="proj.p5.badge">E-Commerce &middot; Pedidos</span>
-                        <h3 data-i18n="proj.p5.title" class="text-white font-bold text-lg mb-3">MiaPizza — Sistema de Pedidos</h3>
-                        <div class="space-y-3 text-sm text-slate-400 flex-grow">
-                            <div data-i18n-html="proj.p5.problem"><span class="text-amber-400 font-semibold">Problema:</span> Pizzería sin canal de venta online. Pedidos telefónicos propensos a errores y sin trazabilidad.</div>
-                            <div data-i18n-html="proj.p5.process"><span class="text-brand font-semibold">Proceso:</span> Desarrollo con HTML/CSS/JS, PHP y MariaDB. Arquitectura cliente-admin con carrito de compras, tienda online y panel de gestión de órdenes.</div>
-                            <div data-i18n-html="proj.p5.result"><span class="text-emerald-400 font-semibold">Resultado:</span> Sistema de pedidos digital con gestión de usuarios y administración de órdenes. Experiencia de compra fluida para el cliente final.</div>
+                        <span class="text-brand-deep dark:text-brand text-xs font-bold uppercase tracking-wider mb-1" data-i18n="proj.p5.badge">E-Commerce &middot; Pedidos</span>
+                        <h3 data-i18n="proj.p5.title" class="text-slate-900 dark:text-white font-bold text-lg mb-3">MiaPizza — Sistema de Pedidos</h3>
+                        <div class="space-y-3 text-sm text-slate-600 dark:text-slate-400 flex-grow">
+                            <div data-i18n-html="proj.p5.problem"><span class="text-amber-600 dark:text-amber-400 font-semibold">Problema:</span> Pizzería sin canal de venta online. Pedidos telefónicos propensos a errores y sin trazabilidad.</div>
+                            <div data-i18n-html="proj.p5.process"><span class="text-brand-deep dark:text-brand font-semibold">Proceso:</span> Desarrollo con HTML/CSS/JS, PHP y MariaDB. Arquitectura cliente-admin con carrito de compras, tienda online y panel de gestión de órdenes.</div>
+                            <div data-i18n-html="proj.p5.result"><span class="text-emerald-600 dark:text-emerald-400 font-semibold">Resultado:</span> Sistema de pedidos digital con gestión de usuarios y administración de órdenes. Experiencia de compra fluida para el cliente final.</div>
                         </div>
                         <div class="flex flex-wrap gap-1.5 mt-4">
-                            <span class="skill-tag text-xs bg-slate-900 text-brand px-2 py-0.5 rounded">PHP</span>
-                            <span class="skill-tag text-xs bg-slate-900 text-brand px-2 py-0.5 rounded">MVC</span>
-                            <span class="skill-tag text-xs bg-slate-900 text-brand px-2 py-0.5 rounded">MariaDB</span>
-                            <span class="skill-tag text-xs bg-slate-900 text-brand px-2 py-0.5 rounded">HTML/CSS/JS</span>
+                            <span class="skill-tag text-xs bg-slate-100 text-brand-deep dark:bg-slate-900 dark:text-brand px-2 py-0.5 rounded">PHP</span>
+                            <span class="skill-tag text-xs bg-slate-100 text-brand-deep dark:bg-slate-900 dark:text-brand px-2 py-0.5 rounded">MVC</span>
+                            <span class="skill-tag text-xs bg-slate-100 text-brand-deep dark:bg-slate-900 dark:text-brand px-2 py-0.5 rounded">MariaDB</span>
+                            <span class="skill-tag text-xs bg-slate-100 text-brand-deep dark:bg-slate-900 dark:text-brand px-2 py-0.5 rounded">HTML/CSS/JS</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- Project 6: Agendamiento WS -->
-                <div class="bg-slate-800 border border-slate-700/50 rounded-2xl overflow-hidden group hover:border-brand/50 transition-all duration-300 reveal flex flex-col">
+                <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700/50 rounded-2xl overflow-hidden group hover:border-brand/50 transition-all duration-300 reveal flex flex-col">
                     <div class="h-48 overflow-hidden">
                         <img src="assets/img/projects/proyecto-6.jpg" alt="Plataforma de Agendamiento WhatsApp" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                     </div>
                     <div class="p-5 flex flex-col flex-grow">
-                        <span class="text-brand text-xs font-bold uppercase tracking-wider mb-1" data-i18n="proj.p6.badge">Automatización &middot; WhatsApp</span>
-                        <h3 data-i18n="proj.p6.title" class="text-white font-bold text-lg mb-3">Plataforma de Agendamiento vía WhatsApp</h3>
-                        <div class="space-y-3 text-sm text-slate-400 flex-grow">
-                            <div data-i18n-html="proj.p6.problem"><span class="text-amber-400 font-semibold">Problema:</span> Negocio requería automatizar el agendamiento de citas sin intervención manual, eliminando llamadas y mensajes repetitivos.</div>
-                            <div data-i18n-html="proj.p6.process"><span class="text-brand font-semibold">Proceso:</span> Desarrollo con Laravel 12, integración con Evolution API para mensajería WhatsApp, sistema de Queues para procesamiento asíncrono y notificaciones in-app en tiempo real.</div>
-                            <div data-i18n-html="proj.p6.result"><span class="text-emerald-400 font-semibold">Resultado:</span> Plataforma completamente automatizada: el cliente agenda, confirma y recibe recordatorios vía WhatsApp sin intervención humana. Procesamiento asíncrono escalable.</div>
+                        <span class="text-brand-deep dark:text-brand text-xs font-bold uppercase tracking-wider mb-1" data-i18n="proj.p6.badge">Automatización &middot; WhatsApp</span>
+                        <h3 data-i18n="proj.p6.title" class="text-slate-900 dark:text-white font-bold text-lg mb-3">Plataforma de Agendamiento vía WhatsApp</h3>
+                        <div class="space-y-3 text-sm text-slate-600 dark:text-slate-400 flex-grow">
+                            <div data-i18n-html="proj.p6.problem"><span class="text-amber-600 dark:text-amber-400 font-semibold">Problema:</span> Negocio requería automatizar el agendamiento de citas sin intervención manual, eliminando llamadas y mensajes repetitivos.</div>
+                            <div data-i18n-html="proj.p6.process"><span class="text-brand-deep dark:text-brand font-semibold">Proceso:</span> Desarrollo con Laravel 12, integración con Evolution API para mensajería WhatsApp, sistema de Queues para procesamiento asíncrono y notificaciones in-app en tiempo real.</div>
+                            <div data-i18n-html="proj.p6.result"><span class="text-emerald-600 dark:text-emerald-400 font-semibold">Resultado:</span> Plataforma completamente automatizada: el cliente agenda, confirma y recibe recordatorios vía WhatsApp sin intervención humana. Procesamiento asíncrono escalable.</div>
                         </div>
                         <div class="flex flex-wrap gap-1.5 mt-4">
-                            <span class="skill-tag text-xs bg-slate-900 text-brand px-2 py-0.5 rounded">Laravel 12</span>
-                            <span class="skill-tag text-xs bg-slate-900 text-brand px-2 py-0.5 rounded">Evolution API</span>
-                            <span class="skill-tag text-xs bg-slate-900 text-brand px-2 py-0.5 rounded">WhatsApp</span>
-                            <span class="skill-tag text-xs bg-slate-900 text-brand px-2 py-0.5 rounded">Queues</span>
-                            <span class="skill-tag text-xs bg-slate-900 text-brand px-2 py-0.5 rounded">MySQL</span>
+                            <span class="skill-tag text-xs bg-slate-100 text-brand-deep dark:bg-slate-900 dark:text-brand px-2 py-0.5 rounded">Laravel 12</span>
+                            <span class="skill-tag text-xs bg-slate-100 text-brand-deep dark:bg-slate-900 dark:text-brand px-2 py-0.5 rounded">Evolution API</span>
+                            <span class="skill-tag text-xs bg-slate-100 text-brand-deep dark:bg-slate-900 dark:text-brand px-2 py-0.5 rounded">WhatsApp</span>
+                            <span class="skill-tag text-xs bg-slate-100 text-brand-deep dark:bg-slate-900 dark:text-brand px-2 py-0.5 rounded">Queues</span>
+                            <span class="skill-tag text-xs bg-slate-100 text-brand-deep dark:bg-slate-900 dark:text-brand px-2 py-0.5 rounded">MySQL</span>
                         </div>
                     </div>
                 </div>
@@ -735,42 +752,54 @@
     </section>
 
     <!-- CONTACTO -->
-    <section id="contact" class="py-20 sm:py-28 bg-slate-950">
+    <section id="contact" class="py-20 sm:py-28 bg-slate-50 dark:bg-slate-950">
         <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center">
-            <p data-i18n="contact.label" class="text-brand font-semibold text-sm uppercase tracking-wider mb-2 reveal">Contacto</p>
-            <h2 data-i18n="contact.heading" class="text-3xl sm:text-4xl font-bold text-white mb-5 reveal">¿Trabajamos Juntos?</h2>
-            <p data-i18n="contact.remote" class="text-brand font-medium text-base sm:text-lg mb-4 reveal">📍 Basado en Venezuela (Falcón) · 🌎 Disponible para trabajo remoto a tiempo completo (UTC‑4 a UTC+2) · 💼 Target: $2,000 – $4,000/mes</p>
-            <p data-i18n="contact.text" class="text-slate-400 text-base sm:text-lg mb-10 reveal max-w-xl mx-auto">
+            <p data-i18n="contact.label" class="text-brand-deep dark:text-brand font-semibold text-sm uppercase tracking-wider mb-2 reveal">Contacto</p>
+            <h2 data-i18n="contact.heading" class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mb-5 reveal">¿Trabajamos Juntos?</h2>
+            <p data-i18n="contact.remote" class="text-brand-deep dark:text-brand font-medium text-base sm:text-lg mb-4 reveal">📍 En Venezuela (Falcón) · 🌎 Disponible para trabajo remoto a tiempo completo (UTC‑4 a UTC+2) · 💼 Target: +$2,000/mes</p>
+            <p data-i18n="contact.text" class="text-slate-600 dark:text-slate-400 text-base sm:text-lg mb-10 reveal max-w-xl mx-auto">
                 Abierto a oportunidades como Backend Developer. Si buscas a alguien que entregue resultados medibles, conversemos.
             </p>
             <div class="flex flex-wrap justify-center gap-4 reveal">
                 <a href="https://www.linkedin.com/in/alejcp" target="_blank" rel="noopener noreferrer"
-                    class="flex items-center gap-2 bg-white/5 border border-slate-700 hover:border-brand text-white hover:text-brand px-6 py-3 rounded-full transition-all duration-300 font-medium">
+                    class="flex items-center gap-2 bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-slate-700 hover:border-brand text-slate-900 dark:text-white hover:text-brand-deep dark:hover:text-brand px-6 py-3 rounded-full transition-all duration-300 font-medium">
                     <i class="fab fa-linkedin-in"></i> <span data-i18n="contact.linkedin">LinkedIn</span>
                 </a>
                 <a href="https://github.com/AleJCP" target="_blank" rel="noopener noreferrer"
-                    class="flex items-center gap-2 bg-white/5 border border-slate-700 hover:border-brand text-white hover:text-brand px-6 py-3 rounded-full transition-all duration-300 font-medium">
+                    class="flex items-center gap-2 bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-slate-700 hover:border-brand text-slate-900 dark:text-white hover:text-brand-deep dark:hover:text-brand px-6 py-3 rounded-full transition-all duration-300 font-medium">
                     <i class="fab fa-github"></i> <span data-i18n="contact.github">GitHub</span>
                 </a>
                 <button onclick="copiarCorreo()"
-                    class="flex items-center gap-2 bg-white/5 border border-slate-700 hover:border-brand text-white hover:text-brand px-6 py-3 rounded-full transition-all duration-300 font-medium cursor-pointer">
+                    class="flex items-center gap-2 bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-slate-700 hover:border-brand text-slate-900 dark:text-white hover:text-brand-deep dark:hover:text-brand px-6 py-3 rounded-full transition-all duration-300 font-medium cursor-pointer">
                     <i class="fas fa-envelope"></i> <span id="email-text">Copiar Email</span>
                 </button>
             </div>
             <div class="mt-8 reveal">
                 <a href="Alejandro Jose Chiquito Petit C V.pdf" download
-                    class="inline-flex items-center gap-2 text-slate-500 hover:text-brand transition-colors text-sm">
+                    class="inline-flex items-center gap-2 text-slate-500 hover:text-brand-deep dark:hover:text-brand transition-colors text-sm">
                     <i class="fas fa-file-pdf"></i> <span data-i18n="contact.cv">Descargar CV (PDF)</span></a>
             </div>
         </div>
     </section>
 
     <!-- FOOTER -->
-    <footer class="bg-black border-t border-slate-800 py-6 text-center text-slate-500 text-sm">
+    <footer class="bg-white dark:bg-black border-t border-slate-200 dark:border-slate-800 py-6 text-center text-slate-500 text-sm">
         <div class="max-w-6xl mx-auto px-4">
             &copy; 2026 Alejandro Chiquito Petit. Todos los derechos reservados.
         </div>
     </footer>
+
+    <!-- Theme Toggle -->
+    <button id="theme-toggle" class="fixed bottom-6 right-20 z-50 w-12 h-12 rounded-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 shadow-xl hover:shadow-brand/30 hover:border-brand hover:scale-110 flex items-center justify-center text-lg transition-all duration-300" aria-label="Cambiar tema" title="Cambiar tema">
+        <i class="fas fa-moon text-slate-700 dark:hidden"></i>
+        <i class="fas fa-sun text-brand-deep dark:text-brand hidden dark:inline-block"></i>
+    </button>
+
+    <!-- Language Toggle -->
+    <button id="lang-toggle" class="fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 shadow-xl hover:shadow-brand/30 hover:border-brand hover:scale-110 flex items-center justify-center text-xs font-bold tracking-wider transition-all duration-300" aria-label="Cambiar idioma" title="Cambiar idioma">
+        <span id="flag-es" class="flag text-slate-700 dark:text-slate-300">ES</span>
+        <span id="flag-en" class="flag hidden-flag text-brand-deep dark:text-brand">EN</span>
+    </button>
 
     <script>
         // Mobile menu toggle
@@ -868,31 +897,31 @@
                 "hero.cta1": "View Projects",
                 "hero.cta2": "Download CV",
                 "about.label": "About Me",
-                "about.heading": "Systems Engineer &amp;<br><span class=\"text-brand\">Backend Engineer</span>",
-                "about.bio": "Specialized in the <strong class=\"text-white\">.NET (C#)</strong> and <strong class=\"text-white\">PHP</strong> ecosystem, with proven experience in ERP system development, enterprise process automation, and API and hardware integration. I design backend solutions that scale, standing out in the implementation of <strong class=\"text-brand\">CI/CD</strong> pipelines and deployments on <strong class=\"text-white\">Windows Server with IIS</strong>, as well as <strong class=\"text-white\">Nginx</strong> and <strong class=\"text-white\">Apache</strong> on Linux environments.",
+                "about.heading": "Systems Engineer &amp;<br><span class=\"text-brand-deep dark:text-brand\">Backend Engineer</span>",
+                "about.bio": "Specialized in the <strong class=\"text-slate-900 dark:text-white\">.NET (C#)</strong> and <strong class=\"text-slate-900 dark:text-white\">PHP</strong> ecosystem, with proven experience in ERP system development, enterprise process automation, and API and hardware integration. I design backend solutions that scale, standing out in the implementation of <strong class=\"text-brand-deep dark:text-brand\">CI/CD</strong> pipelines and deployments on <strong class=\"text-slate-900 dark:text-white\">Windows Server with IIS</strong>, as well as <strong class=\"text-slate-900 dark:text-white\">Nginx</strong> and <strong class=\"text-slate-900 dark:text-white\">Apache</strong> on Linux environments.",
                 "about.stat1": "Branches with automated<br>deployment",
                 "about.stat2": "Products updated<br>in real time",
                 "about.stat3": "Years of experience<br>in development",
                 "exp.label": "Experience",
                 "exp.heading": "Impact Achievements",
                 "exp.j1.title": "C# | .NET Developer",
-                "exp.j1.b1": "Automated price updates for <strong class=\"text-white\">+10,000 items</strong> in real time by integrating the AIMS electronic label API, eliminating manual errors.",
-                "exp.j1.b2": "Designed a centralized deployment system that distributes updates to <strong class=\"text-white\">40+ branches</strong> simultaneously, reducing deployment time from hours to minutes.",
-                "exp.j1.b3": "Integrated <strong class=\"text-white\">Hikvision</strong> biometric devices via ISAPI and .NET SDK, automating attendance recording for payroll calculation.",
-                "exp.j1.b4": "Developed a <strong class=\"text-white\">payroll</strong> module adapted to Venezuelan labor law, ensuring compliance and accuracy in benefits.",
+                "exp.j1.b1": "Automated price updates for <strong class=\"text-slate-900 dark:text-white\">+10,000 items</strong> in real time by integrating the AIMS electronic label API, eliminating manual errors.",
+                "exp.j1.b2": "Designed a centralized deployment system that distributes updates to <strong class=\"text-slate-900 dark:text-white\">40+ branches</strong> simultaneously, reducing deployment time from hours to minutes.",
+                "exp.j1.b3": "Integrated <strong class=\"text-slate-900 dark:text-white\">Hikvision</strong> biometric devices via ISAPI and .NET SDK, automating attendance recording for payroll calculation.",
+                "exp.j1.b4": "Developed a <strong class=\"text-slate-900 dark:text-white\">payroll</strong> module adapted to Venezuelan labor law, ensuring compliance and accuracy in benefits.",
                 "exp.j2.title": "Web Developer",
                 "exp.j2.company": "Freelance / Self-Employed",
-                "exp.j2.b1": "Led the complete development cycle with direct clients: from <strong class=\"text-white\">requirements analysis</strong> to implementation and training, delivering functional solutions with a single onboarding session.",
-                "exp.j2.b2": "Participated in the <strong class=\"text-white\">evolutionary maintenance</strong> of the enigmaweb.cl platform with <strong class=\"text-white\">PHP CodeIgniter</strong>, implementing new modules without affecting the production system's operation.",
-                "exp.j2.b3": "Deployed web applications with <strong class=\"text-white\">Laravel</strong>, MVC, and MySQL on Ubuntu Linux servers with Nginx, applying CI/CD with <strong class=\"text-white\">GitHub Actions</strong> for automated deployments.",
+                "exp.j2.b1": "Led the complete development cycle with direct clients: from <strong class=\"text-slate-900 dark:text-white\">requirements analysis</strong> to implementation and training, delivering functional solutions with a single onboarding session.",
+                "exp.j2.b2": "Participated in the <strong class=\"text-slate-900 dark:text-white\">evolutionary maintenance</strong> of the enigmaweb.cl platform with <strong class=\"text-slate-900 dark:text-white\">PHP CodeIgniter</strong>, implementing new modules without affecting the production system's operation.",
+                "exp.j2.b3": "Deployed web applications with <strong class=\"text-slate-900 dark:text-white\">Laravel</strong>, MVC, and MySQL on Ubuntu Linux servers with Nginx, applying CI/CD with <strong class=\"text-slate-900 dark:text-white\">GitHub Actions</strong> for automated deployments.",
                 "exp.j3.title": "University Professor",
                 "exp.j3.company": "UNEFA · Programming Language I",
-                "exp.j3.b1": "Taught <strong class=\"text-white\">+200 students</strong> the fundamentals of structured and object-oriented programming with C++, developing content on functions, arrays, pointers, and recursion.",
+                "exp.j3.b1": "Taught <strong class=\"text-slate-900 dark:text-white\">+200 students</strong> the fundamentals of structured and object-oriented programming with C++, developing content on functions, arrays, pointers, and recursion.",
                 "exp.j4.title": "Web Developer",
                 "exp.j4.company": "Hospital Dr. Jesús García Coello IVSS",
-                "exp.j4.b1": "Analyzed <strong class=\"text-white\">information requirements</strong> to design a tailored solution, applying iterative development methodology aligned with hospital needs.",
-                "exp.j4.b2": "Developed the system using <strong class=\"text-white\">MVC patterns</strong> and object-oriented paradigm, ensuring maintainable and scalable code for future expansions.",
-                "exp.j4.b3": "Implemented the solution with <strong class=\"text-white\">XAMPP</strong> and virtual hosts, and trained the team with an introductory talk and <strong class=\"text-white\">user manuals</strong> for immediate system adoption.",
+                "exp.j4.b1": "Analyzed <strong class=\"text-slate-900 dark:text-white\">information requirements</strong> to design a tailored solution, applying iterative development methodology aligned with hospital needs.",
+                "exp.j4.b2": "Developed the system using <strong class=\"text-slate-900 dark:text-white\">MVC patterns</strong> and object-oriented paradigm, ensuring maintainable and scalable code for future expansions.",
+                "exp.j4.b3": "Implemented the solution with <strong class=\"text-slate-900 dark:text-white\">XAMPP</strong> and virtual hosts, and trained the team with an introductory talk and <strong class=\"text-slate-900 dark:text-white\">user manuals</strong> for immediate system adoption.",
                 "skills.label": "Tech Stack",
                 "skills.heading": "Skills",
                 "skills.cat1": "Backend & Languages",
@@ -931,37 +960,37 @@
                 "proj.heading": "Case Studies",
                 "proj.p1.badge": "DevOps · CI/CD",
                 "proj.p1.title": "Centralized Deployment System",
-                "proj.p1.problem": "<span class=\"text-amber-400 font-semibold\">Problem:</span> 40+ branches required manual software updates, causing inconsistencies and hours of downtime.",
-                "proj.p1.process": "<span class=\"text-brand font-semibold\">Process:</span> Client-server architecture with WCF, CI/CD pipeline, automatic incremental updater.",
-                "proj.p1.result": "<span class=\"text-emerald-400 font-semibold\">Result:</span> Simultaneous deployments across 40+ branches. Update time: from 4 hours to 5 minutes.",
+                "proj.p1.problem": "<span class=\"text-amber-600 dark:text-amber-400 font-semibold\">Problem:</span> 40+ branches required manual software updates, causing inconsistencies and hours of downtime.",
+                "proj.p1.process": "<span class=\"text-brand-deep dark:text-brand font-semibold\">Process:</span> Client-server architecture with WCF, CI/CD pipeline, automatic incremental updater.",
+                "proj.p1.result": "<span class=\"text-emerald-600 dark:text-emerald-400 font-semibold\">Result:</span> Simultaneous deployments across 40+ branches. Update time: from 4 hours to 5 minutes.",
                 "proj.p2.badge": "Integration · API",
                 "proj.p2.title": "Price Update Module with AIMS API",
-                "proj.p2.problem": "<span class=\"text-amber-400 font-semibold\">Problem:</span> Manual price updates on electronic shelf labels for +10,000 products, prone to human error.",
-                "proj.p2.process": "<span class=\"text-brand font-semibold\">Process:</span> Integration with AIMS REST API, batch module in WinForms, synchronization with SQL Server.",
-                "proj.p2.result": "<span class=\"text-emerald-400 font-semibold\">Result:</span> +10,000 items updated in real time. 0% error margin. Manual process eliminated.",
+                "proj.p2.problem": "<span class=\"text-amber-600 dark:text-amber-400 font-semibold\">Problem:</span> Manual price updates on electronic shelf labels for +10,000 products, prone to human error.",
+                "proj.p2.process": "<span class=\"text-brand-deep dark:text-brand font-semibold\">Process:</span> Integration with AIMS REST API, batch module in WinForms, synchronization with SQL Server.",
+                "proj.p2.result": "<span class=\"text-emerald-600 dark:text-emerald-400 font-semibold\">Result:</span> +10,000 items updated in real time. 0% error margin. Manual process eliminated.",
                 "proj.p3.badge": "Hardware · SDK",
                 "proj.p3.title": "Payroll + Hikvision Biometric Integration",
-                "proj.p3.problem": "<span class=\"text-amber-400 font-semibold\">Problem:</span> Manual attendance recording and man-hour calculation for payroll, prone to errors and fraud.",
-                "proj.p3.process": "<span class=\"text-brand font-semibold\">Process:</span> Integration of Hikvision devices via ISAPI/.NET SDK. Payroll logic adapted to Venezuelan labor law.",
-                "proj.p3.result": "<span class=\"text-emerald-400 font-semibold\">Result:</span> Complete automation of attendance recording. Payroll calculation: from days to minutes. Legal compliance verified.",
+                "proj.p3.problem": "<span class=\"text-amber-600 dark:text-amber-400 font-semibold\">Problem:</span> Manual attendance recording and man-hour calculation for payroll, prone to errors and fraud.",
+                "proj.p3.process": "<span class=\"text-brand-deep dark:text-brand font-semibold\">Process:</span> Integration of Hikvision devices via ISAPI/.NET SDK. Payroll logic adapted to Venezuelan labor law.",
+                "proj.p3.result": "<span class=\"text-emerald-600 dark:text-emerald-400 font-semibold\">Result:</span> Complete automation of attendance recording. Payroll calculation: from days to minutes. Legal compliance verified.",
                 "proj.p4.badge": "Security · Encryption",
                 "proj.p4.title": "EnigmaWeb — Encryption Platform",
-                "proj.p4.problem": "<span class=\"text-amber-400 font-semibold\">Problem:</span> Users and organizations needed to protect sensitive information without relying on external services or exposing data to third parties.",
-                "proj.p4.process": "<span class=\"text-brand font-semibold\">Process:</span> Development of an exclusive text encryption platform with PHP CodeIgniter (MVC) + MySQL. Secure authentication, admin panel, and encrypted data management.",
-                "proj.p4.result": "<span class=\"text-emerald-400 font-semibold\">Result:</span> One-of-a-kind platform that securely manages sensitive information. Controlled access, end-to-end encryption with no external API dependencies.",
+                "proj.p4.problem": "<span class=\"text-amber-600 dark:text-amber-400 font-semibold\">Problem:</span> Users and organizations needed to protect sensitive information without relying on external services or exposing data to third parties.",
+                "proj.p4.process": "<span class=\"text-brand-deep dark:text-brand font-semibold\">Process:</span> Development of an exclusive text encryption platform with PHP CodeIgniter (MVC) + MySQL. Secure authentication, admin panel, and encrypted data management.",
+                "proj.p4.result": "<span class=\"text-emerald-600 dark:text-emerald-400 font-semibold\">Result:</span> One-of-a-kind platform that securely manages sensitive information. Controlled access, end-to-end encryption with no external API dependencies.",
                 "proj.p5.badge": "E-Commerce · Orders",
                 "proj.p5.title": "MiaPizza — Ordering System",
-                "proj.p5.problem": "<span class=\"text-amber-400 font-semibold\">Problem:</span> Pizzeria without an online sales channel. Phone orders prone to errors and lack of traceability.",
-                "proj.p5.process": "<span class=\"text-brand font-semibold\">Process:</span> Development with HTML/CSS/JS, PHP, and MariaDB. Client-admin architecture with shopping cart, online store, and order management panel.",
-                "proj.p5.result": "<span class=\"text-emerald-400 font-semibold\">Result:</span> Digital ordering system with user management and order administration. Smooth purchasing experience for the end customer.",
+                "proj.p5.problem": "<span class=\"text-amber-600 dark:text-amber-400 font-semibold\">Problem:</span> Pizzeria without an online sales channel. Phone orders prone to errors and lack of traceability.",
+                "proj.p5.process": "<span class=\"text-brand-deep dark:text-brand font-semibold\">Process:</span> Development with HTML/CSS/JS, PHP, and MariaDB. Client-admin architecture with shopping cart, online store, and order management panel.",
+                "proj.p5.result": "<span class=\"text-emerald-600 dark:text-emerald-400 font-semibold\">Result:</span> Digital ordering system with user management and order administration. Smooth purchasing experience for the end customer.",
                 "proj.p6.badge": "Automation · WhatsApp",
                 "proj.p6.title": "WhatsApp Appointment Scheduling Platform",
-                "proj.p6.problem": "<span class=\"text-amber-400 font-semibold\">Problem:</span> Business required automated appointment scheduling without manual intervention, eliminating repetitive calls and messages.",
-                "proj.p6.process": "<span class=\"text-brand font-semibold\">Process:</span> Development with Laravel 12, Evolution API integration for WhatsApp messaging, Queues system for asynchronous processing, and real-time in-app notifications.",
-                "proj.p6.result": "<span class=\"text-emerald-400 font-semibold\">Result:</span> Fully automated platform: clients schedule, confirm, and receive reminders via WhatsApp without human intervention. Scalable asynchronous processing.",
+                "proj.p6.problem": "<span class=\"text-amber-600 dark:text-amber-400 font-semibold\">Problem:</span> Business required automated appointment scheduling without manual intervention, eliminating repetitive calls and messages.",
+                "proj.p6.process": "<span class=\"text-brand-deep dark:text-brand font-semibold\">Process:</span> Development with Laravel 12, Evolution API integration for WhatsApp messaging, Queues system for asynchronous processing, and real-time in-app notifications.",
+                "proj.p6.result": "<span class=\"text-emerald-600 dark:text-emerald-400 font-semibold\">Result:</span> Fully automated platform: clients schedule, confirm, and receive reminders via WhatsApp without human intervention. Scalable asynchronous processing.",
                 "contact.label": "Contact",
                 "contact.heading": "Let's Work Together?",
-                "contact.remote": "📍 Based in Venezuela (Falcón) · 🌎 Available for full‑time remote work (UTC‑4 to UTC+2) · 💼 Target: $2,000 – $4,000/month",
+                "contact.remote": "📍 Based in Venezuela (Falcón) · 🌎 Available for full‑time remote work (UTC‑4 to UTC+2) · 💼 Target: +$2,000/month",
                 "contact.text": "Open to opportunities as a Backend Engineer. If you need someone who delivers measurable results, let's talk.",
                 "contact.email_btn": "Copy Email",
                 "contact.copyed": "Copied!",
@@ -1055,13 +1084,14 @@
 
     </script>
 
-    <!-- Language Toggle -->
-    <button id="lang-toggle" class="fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full bg-slate-800 border border-slate-600 shadow-xl hover:shadow-brand/30 hover:border-brand hover:scale-110 flex items-center justify-center text-xs font-bold tracking-wider transition-all duration-300" aria-label="Cambiar idioma" title="Cambiar idioma">
-        <span id="flag-es" class="flag text-slate-300">ES</span>
-        <span id="flag-en" class="flag hidden-flag text-brand">EN</span>
-    </button>
-
     <script>
+        // Theme toggle + language toggle listeners
+        document.getElementById('theme-toggle').addEventListener('click', function() {
+            const isDark = document.documentElement.classList.contains('dark');
+            const next = isDark ? 'light' : 'dark';
+            document.documentElement.classList.toggle('dark', next === 'dark');
+            localStorage.setItem('portfolio-theme', next);
+        });
         document.getElementById('lang-toggle').addEventListener('click', function() {
             const current = document.documentElement.lang;
             setLanguage(current === 'en' ? 'es' : 'en');
