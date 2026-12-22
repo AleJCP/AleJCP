@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none" role="img" aria-label="Hikvision Biometric Integration and Payroll Engine Architecture">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070B16"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <radialGradient id="glow3" cx="50%" cy="54%" r="44%">
+      <stop offset="0%" stop-color="#0C60FC" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0C60FC" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid3" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#38BDF8" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38BDF8"/>
+    </marker>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#bg3)"/>
+  <rect width="640" height="360" fill="url(#grid3)"/>
+  <rect width="640" height="360" fill="url(#glow3)"/>
+
+  <!-- Header -->
+  <text x="28" y="34" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" letter-spacing="1.2">ARCH // 03 · BIOMETRIC HARDWARE &amp; PAYROLL</text>
+  <rect x="488" y="18" width="124" height="24" rx="12" fill="#10B981" fill-opacity="0.14" stroke="#34D399" stroke-opacity="0.5"/>
+  <circle cx="503" cy="30" r="3.5" fill="#34D399"/>
+  <text x="514" y="34" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">Days → Min</text>
+
+  <!-- Hardware Terminals -->
+  <rect x="28" y="96" width="144" height="72" rx="11" fill="#111B33" stroke="#38BDF8" stroke-opacity="0.6" stroke-width="1.5"/>
+  <text x="100" y="122" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">HARDWARE</text>
+  <text x="100" y="142" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700">Hikvision</text>
+  <text x="100" y="158" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">Biometric Terminals</text>
+
+  <rect x="28" y="198" width="144" height="68" rx="11" fill="#111B33" stroke="#1E3A5F" stroke-width="1.4"/>
+  <text x="100" y="224" text-anchor="middle" fill="#60A5FA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">EVENT LOGS</text>
+  <text x="100" y="244" text-anchor="middle" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700">Check-In / Out</text>
+  <text x="100" y="258" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">Anti-Fraud Verified</text>
+
+  <!-- Connectors to Connector Service -->
+  <path d="M172 132 C202 132, 202 168, 224 168" stroke="#38BDF8" stroke-width="1.8" fill="none" marker-end="url(#arrow3)"/>
+  <path d="M172 232 C202 232, 202 196, 224 196" stroke="#38BDF8" stroke-width="1.8" fill="none" marker-end="url(#arrow3)"/>
+
+  <!-- Middleware: .NET SDK + ISAPI -->
+  <rect x="230" y="114" width="166" height="136" rx="14" fill="#13203D" stroke="#0C60FC" stroke-width="2"/>
+  <rect x="244" y="128" width="138" height="22" rx="6" fill="#0C60FC" fill-opacity="0.22"/>
+  <text x="313" y="143" text-anchor="middle" fill="#60A5FA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">ISAPI · .NET SDK</text>
+  <text x="313" y="172" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="14.5" font-weight="700">Attendance Sync</text>
+  <text x="313" y="191" text-anchor="middle" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="11">Shift &amp; Overtime Rules</text>
+  <rect x="248" y="208" width="130" height="28" rx="6" fill="#0B1120" stroke="#1E3A5F"/>
+  <text x="313" y="226" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">SQL Server Store</text>
+
+  <!-- Arrow to Payroll Engine -->
+  <line x1="396" y1="182" x2="450" y2="182" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow3)"/>
+  <text x="423" y="172" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">Hours</text>
+
+  <!-- Output: Payroll Engine -->
+  <rect x="456" y="114" width="156" height="136" rx="14" fill="#111B33" stroke="#34D399" stroke-opacity="0.65" stroke-width="1.6"/>
+  <rect x="470" y="128" width="128" height="22" rx="6" fill="#10B981" fill-opacity="0.16"/>
+  <text x="534" y="143" text-anchor="middle" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">LOTTT COMPLIANT</text>
+  <text x="534" y="172" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="14.5" font-weight="700">Payroll Engine</text>
+  <text x="534" y="191" text-anchor="middle" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="11">Benefits &amp; Deductions</text>
+  <rect x="472" y="208" width="124" height="28" rx="6" fill="#0B1120" stroke="#1E293B"/>
+  <text x="534" y="226" text-anchor="middle" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Automated Payslips</text>
+
+  <!-- Footer -->
+  <text x="28" y="334" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">C# · Hikvision ISAPI · .NET SDK · WinForms · SQL Server</text>
+</svg>

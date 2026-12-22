@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none" role="img" aria-label="MiaPizza E-Commerce Ordering System Architecture">
+  <defs>
+    <linearGradient id="bg5" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070B16"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <radialGradient id="glow5" cx="50%" cy="54%" r="44%">
+      <stop offset="0%" stop-color="#0C60FC" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#0C60FC" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid5" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#38BDF8" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38BDF8"/>
+    </marker>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#bg5)"/>
+  <rect width="640" height="360" fill="url(#grid5)"/>
+  <rect width="640" height="360" fill="url(#glow5)"/>
+
+  <!-- Header -->
+  <text x="28" y="34" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" letter-spacing="1.2">ARCH // 05 · E-COMMERCE ORDER FLOW</text>
+  <rect x="478" y="18" width="134" height="24" rx="12" fill="#10B981" fill-opacity="0.14" stroke="#34D399" stroke-opacity="0.5"/>
+  <circle cx="493" cy="30" r="3.5" fill="#34D399"/>
+  <text x="504" y="34" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">Full Traceability</text>
+
+  <!-- Client Storefront -->
+  <rect x="28" y="114" width="148" height="128" rx="12" fill="#111B33" stroke="#1E3A5F" stroke-width="1.5"/>
+  <text x="102" y="142" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">STOREFRONT</text>
+  <text x="102" y="166" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Online Catalog</text>
+  <text x="102" y="186" text-anchor="middle" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="11">Cart &amp; Checkout</text>
+  <rect x="44" y="202" width="116" height="24" rx="6" fill="#0B1120"/>
+  <text x="102" y="218" text-anchor="middle" fill="#60A5FA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">HTML · CSS · JS</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="176" y1="178" x2="222" y2="178" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow5)"/>
+  <text x="199" y="168" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">Order</text>
+
+  <!-- Core Backend: PHP MVC + MariaDB -->
+  <rect x="228" y="96" width="184" height="164" rx="14" fill="#13203D" stroke="#0C60FC" stroke-width="2"/>
+  <rect x="244" y="110" width="152" height="22" rx="6" fill="#0C60FC" fill-opacity="0.22"/>
+  <text x="320" y="125" text-anchor="middle" fill="#60A5FA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">PHP · MVC CORE</text>
+  <text x="320" y="154" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="14.5" font-weight="700">Order Controller</text>
+  <text x="320" y="173" text-anchor="middle" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="11">Users · Cart · Lifecycle</text>
+  <rect x="246" y="192" width="148" height="52" rx="8" fill="#0B1120" stroke="#1E3A5F"/>
+  <text x="320" y="214" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">MariaDB</text>
+  <text x="320" y="232" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">Orders · Menu · Accounts</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="412" y1="178" x2="458" y2="178" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow5)"/>
+  <text x="435" y="168" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">Manage</text>
+
+  <!-- Admin Panel -->
+  <rect x="464" y="114" width="148" height="128" rx="12" fill="#111B33" stroke="#34D399" stroke-opacity="0.6" stroke-width="1.5"/>
+  <text x="538" y="142" text-anchor="middle" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">BACKOFFICE</text>
+  <text x="538" y="166" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Admin Panel</text>
+  <text x="538" y="186" text-anchor="middle" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="11">Kitchen &amp; Dispatch</text>
+  <rect x="480" y="202" width="116" height="24" rx="6" fill="#0B1120"/>
+  <text x="538" y="218" text-anchor="middle" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Live Order Queue</text>
+
+  <!-- Footer -->
+  <text x="28" y="334" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">PHP · MVC · MariaDB · Client-Admin E-Commerce Architecture</text>
+</svg>

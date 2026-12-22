@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none" role="img" aria-label="WhatsApp Automated Appointment Scheduling Architecture">
+  <defs>
+    <linearGradient id="bg6" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070B16"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <radialGradient id="glow6" cx="50%" cy="50%" r="45%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#0C60FC" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid6" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#38BDF8" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrow6g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34D399"/>
+    </marker>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#bg6)"/>
+  <rect width="640" height="360" fill="url(#grid6)"/>
+  <rect width="640" height="360" fill="url(#glow6)"/>
+
+  <!-- Header -->
+  <text x="28" y="34" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" letter-spacing="1.2">ARCH // 06 · ASYNC WHATSAPP AUTOMATION</text>
+  <rect x="478" y="18" width="134" height="24" rx="12" fill="#10B981" fill-opacity="0.14" stroke="#34D399" stroke-opacity="0.5"/>
+  <circle cx="493" cy="30" r="3.5" fill="#34D399"/>
+  <text x="504" y="34" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">100% Automated</text>
+
+  <!-- Node 1: Laravel 12 App -->
+  <rect x="28" y="102" width="154" height="120" rx="12" fill="#13203D" stroke="#0C60FC" stroke-width="2"/>
+  <rect x="42" y="116" width="126" height="20" rx="5" fill="#0C60FC" fill-opacity="0.22"/>
+  <text x="105" y="130" text-anchor="middle" fill="#60A5FA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">LARAVEL 12</text>
+  <text x="105" y="158" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Booking Core</text>
+  <text x="105" y="177" text-anchor="middle" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="10.5">Slots · Reminders</text>
+  <rect x="44" y="190" width="122" height="20" rx="5" fill="#0B1120"/>
+  <text x="105" y="203" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">MySQL + Live Alerts</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="182" y1="162" x2="226" y2="162" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow6)"/>
+  <text x="204" y="152" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">Job</text>
+
+  <!-- Node 2: Queue Workers -->
+  <rect x="232" y="108" width="144" height="108" rx="12" fill="#111B33" stroke="#38BDF8" stroke-opacity="0.7" stroke-width="1.5"/>
+  <text x="304" y="136" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">ASYNC WORKER</text>
+  <text x="304" y="160" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Laravel Queues</text>
+  <text x="304" y="179" text-anchor="middle" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="10.5">Retries &amp; Rate Limit</text>
+  <rect x="248" y="190" width="112" height="16" rx="4" fill="#0B1120"/>
+  <text x="304" y="201" text-anchor="middle" fill="#60A5FA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">Non-Blocking</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="376" y1="162" x2="420" y2="162" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow6)"/>
+  <text x="398" y="152" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">REST</text>
+
+  <!-- Node 3: Evolution API -> WhatsApp -->
+  <rect x="426" y="88" width="186" height="66" rx="11" fill="#111B33" stroke="#1E3A5F" stroke-width="1.5"/>
+  <text x="519" y="114" text-anchor="middle" fill="#60A5FA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">MESSAGING GATEWAY</text>
+  <text x="519" y="136" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700">Evolution API</text>
+
+  <line x1="519" y1="154" x2="519" y2="184" stroke="#34D399" stroke-width="2" marker-end="url(#arrow6g)"/>
+
+  <rect x="426" y="190" width="186" height="66" rx="11" fill="#111B33" stroke="#34D399" stroke-opacity="0.7" stroke-width="1.5"/>
+  <text x="519" y="216" text-anchor="middle" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">WHATSAPP CLIENT</text>
+  <text x="519" y="238" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">Book · Confirm · Remind</text>
+
+  <!-- Webhook Feedback Loop -->
+  <path d="M426 234 L105 234 L105 228" stroke="#34D399" stroke-opacity="0.75" stroke-width="1.6" stroke-dasharray="5 4" fill="none" marker-end="url(#arrow6g)"/>
+  <rect x="194" y="256" width="212" height="22" rx="11" fill="#0B1120" stroke="#34D399" stroke-opacity="0.45"/>
+  <text x="300" y="270" text-anchor="middle" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Webhook Reply → Real-Time Notification</text>
+
+  <!-- Footer -->
+  <text x="28" y="334" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">Laravel 12 · Queues · Evolution API · WhatsApp · MySQL</text>
+</svg>

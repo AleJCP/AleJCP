@@ -15,8 +15,7 @@
 
 ### Contacto
 
-📫 alejandrojcptlfn@gmail.com  
-📫 alejandrojcp_18@hotmail.com  
+📫 alejcp.dev@gmail.com  
 🔗 [linkedin.com/in/alejcp](https://www.linkedin.com/in/alejcp)
 
 ---

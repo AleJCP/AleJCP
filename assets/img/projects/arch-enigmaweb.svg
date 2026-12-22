@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none" role="img" aria-label="EnigmaWeb Encryption Platform Architecture">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070B16"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <radialGradient id="glow4" cx="50%" cy="54%" r="44%">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0C60FC" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid4" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#38BDF8" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38BDF8"/>
+    </marker>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#bg4)"/>
+  <rect width="640" height="360" fill="url(#grid4)"/>
+  <rect width="640" height="360" fill="url(#glow4)"/>
+
+  <!-- Header -->
+  <text x="28" y="34" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" letter-spacing="1.2">ARCH // 04 · SELF-HOSTED ENCRYPTION</text>
+  <rect x="466" y="18" width="146" height="24" rx="12" fill="#10B981" fill-opacity="0.14" stroke="#34D399" stroke-opacity="0.5"/>
+  <circle cx="481" cy="30" r="3.5" fill="#34D399"/>
+  <text x="492" y="34" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">Zero 3rd-Party</text>
+
+  <!-- Node 1: Authenticated Client -->
+  <rect x="28" y="124" width="146" height="112" rx="12" fill="#111B33" stroke="#1E3A5F" stroke-width="1.5"/>
+  <text x="101" y="152" text-anchor="middle" fill="#60A5FA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">ACCESS LAYER</text>
+  <text x="101" y="176" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Secure Portal</text>
+  <text x="101" y="195" text-anchor="middle" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="11">RBAC &amp; Admin Panel</text>
+  <rect x="44" y="206" width="114" height="20" rx="5" fill="#0B1120"/>
+  <text x="101" y="219" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">Session Auth</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="174" y1="180" x2="218" y2="180" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow4)"/>
+
+  <!-- Node 2: Cipher Engine -->
+  <rect x="224" y="108" width="190" height="144" rx="14" fill="#13203D" stroke="#0C60FC" stroke-width="2"/>
+  <rect x="240" y="122" width="158" height="22" rx="6" fill="#0C60FC" fill-opacity="0.22"/>
+  <text x="319" y="137" text-anchor="middle" fill="#60A5FA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">PHP · CODEIGNITER MVC</text>
+  <text x="319" y="168" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700">Cipher Engine</text>
+  <text x="319" y="188" text-anchor="middle" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="11">End-to-End Text Crypto</text>
+  <rect x="244" y="206" width="150" height="30" rx="7" fill="#0B1120" stroke="#6366F1" stroke-opacity="0.6"/>
+  <text x="319" y="225" text-anchor="middle" fill="#A5B4FC" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Isolated · No Ext. APIs</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="414" y1="180" x2="458" y2="180" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow4)"/>
+  <text x="436" y="170" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">Cipher</text>
+
+  <!-- Node 3: Encrypted Vault -->
+  <rect x="464" y="124" width="148" height="112" rx="12" fill="#111B33" stroke="#38BDF8" stroke-opacity="0.65" stroke-width="1.5"/>
+  <text x="538" y="152" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">STORAGE</text>
+  <text x="538" y="176" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">MySQL Vault</text>
+  <text x="538" y="195" text-anchor="middle" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="11">Encrypted Payloads</text>
+  <rect x="480" y="206" width="116" height="20" rx="5" fill="#0B1120"/>
+  <text x="538" y="219" text-anchor="middle" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">At-Rest Protected</text>
+
+  <!-- Footer -->
+  <text x="28" y="334" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">PHP · CodeIgniter · MVC · MySQL · Self-Contained Encryption</text>
+</svg>

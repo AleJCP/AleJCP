@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none" role="img" aria-label="AIMS Electronic Shelf Label API Integration Architecture">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070B16"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <radialGradient id="glow2" cx="52%" cy="52%" r="44%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0C60FC" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid2" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#38BDF8" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38BDF8"/>
+    </marker>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#bg2)"/>
+  <rect width="640" height="360" fill="url(#grid2)"/>
+  <rect width="640" height="360" fill="url(#glow2)"/>
+
+  <!-- Header -->
+  <text x="28" y="34" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" letter-spacing="1.2">ARCH // 02 · REAL-TIME PRICE SYNC</text>
+  <rect x="478" y="18" width="134" height="24" rx="12" fill="#10B981" fill-opacity="0.14" stroke="#34D399" stroke-opacity="0.5"/>
+  <circle cx="493" cy="30" r="3.5" fill="#34D399"/>
+  <text x="504" y="34" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">10K+ Real-Time</text>
+
+  <!-- Step 1: ERP SQL Server -->
+  <rect x="28" y="126" width="144" height="108" rx="12" fill="#111B33" stroke="#1E3A5F" stroke-width="1.5"/>
+  <text x="100" y="154" text-anchor="middle" fill="#60A5FA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">DATA SOURCE</text>
+  <text x="100" y="178" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">SQL Server</text>
+  <text x="100" y="196" text-anchor="middle" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="11">ERP Price Catalog</text>
+  <rect x="44" y="206" width="112" height="18" rx="4" fill="#0B1120"/>
+  <text x="100" y="218" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">SKU · Cost · Tax</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="172" y1="180" x2="216" y2="180" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow2)"/>
+
+  <!-- Step 2: C# WinForms Batch Engine -->
+  <rect x="222" y="112" width="184" height="136" rx="14" fill="#13203D" stroke="#0C60FC" stroke-width="2"/>
+  <rect x="236" y="126" width="156" height="22" rx="6" fill="#0C60FC" fill-opacity="0.22"/>
+  <text x="314" y="141" text-anchor="middle" fill="#60A5FA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">SYNC ENGINE · C#</text>
+  <text x="314" y="170" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="14.5" font-weight="700">Batch Processor</text>
+  <text x="314" y="189" text-anchor="middle" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="11">Diff Detection &amp; Retry</text>
+  <rect x="240" y="206" width="148" height="28" rx="6" fill="#0B1120" stroke="#1E3A5F"/>
+  <text x="314" y="224" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">REST · JSON Payload</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="406" y1="180" x2="454" y2="180" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow2)"/>
+  <text x="430" y="170" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">HTTPS</text>
+
+  <!-- Step 3: AIMS API + ESL Tags -->
+  <rect x="460" y="96" width="152" height="72" rx="11" fill="#111B33" stroke="#38BDF8" stroke-opacity="0.7" stroke-width="1.5"/>
+  <text x="536" y="122" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">AIMS REST API</text>
+  <text x="536" y="142" text-anchor="middle" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">Gateway Server</text>
+  <text x="536" y="157" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">200 OK · Sync Ack</text>
+
+  <line x1="536" y1="168" x2="536" y2="200" stroke="#38BDF8" stroke-width="1.8" stroke-dasharray="3 3" marker-end="url(#arrow2)"/>
+
+  <rect x="460" y="206" width="152" height="72" rx="11" fill="#111B33" stroke="#1E3A5F" stroke-width="1.5"/>
+  <text x="536" y="232" text-anchor="middle" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">+10,000 ESL TAGS</text>
+  <text x="536" y="252" text-anchor="middle" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">Shelf Displays</text>
+  <text x="536" y="267" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">0% Manual Error</text>
+
+  <!-- Footer -->
+  <text x="28" y="334" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">C# · WinForms · REST API · SQL Server · Electronic Shelf Labels</text>
+</svg>
