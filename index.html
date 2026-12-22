@@ -14,7 +14,10 @@
     <!-- Open Graph -->
     <meta property="og:title" content="Alejandro Chiquito | Backend Engineer — .NET & Laravel">
     <meta property="og:description" content="Backend Engineer. .NET & Laravel Specialist. ERP Architect. Available for remote work.">
-    <meta property="og:image" content="https://alejcp.github.io/AleJCP/assets/img/alejandro.png">
+    <meta property="og:image" content="https://alejcp.github.io/AleJCP/assets/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Alejandro Chiquito — Backend Engineer (.NET & Laravel Specialist)">
     <meta property="og:url" content="https://alejcp.github.io/AleJCP/">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="es_VE">
@@ -23,10 +26,13 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Alejandro Chiquito | Backend Engineer">
     <meta name="twitter:description" content="Backend Engineer — .NET & Laravel Specialist. ERP Architect.">
-    <meta name="twitter:image" content="https://alejcp.github.io/AleJCP/assets/img/alejandro.png">
+    <meta name="twitter:image" content="https://alejcp.github.io/AleJCP/assets/img/og-image.png">
     <meta name="twitter:creator" content="@alejcp">
 
-    <!-- DNS Prefetch -->
+    <!-- Preconnect & Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="dns-prefetch" href="https://cdn.tailwindcss.com">
     <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
 
@@ -57,7 +63,7 @@
       "name": "Alejandro Chiquito Petit",
       "jobTitle": "Backend Engineer",
       "url": "https://alejcp.github.io/AleJCP/",
-      "image": "https://alejcp.github.io/AleJCP/assets/img/alejandro.png",
+      "image": "https://alejcp.github.io/AleJCP/assets/img/alejandro.webp",
       "sameAs": [
         "https://www.linkedin.com/in/alejcp/",
         "https://github.com/AleJCP"
@@ -80,6 +86,10 @@
             darkMode: 'class',
             theme: {
                 extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+                    },
                     colors: {
                         brand: {
                             DEFAULT: '#0c60fc',
@@ -178,7 +188,7 @@
                 <img src="assets/img/logo-light.svg" alt="AleJCP" class="h-8 w-auto object-contain object-left dark:hidden">
                 <img src="assets/img/logo-dark.svg" alt="AleJCP" class="hidden h-8 w-auto object-contain object-left dark:block">
             </a>
-            <button id="menu-toggle" class="sm:hidden text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white text-xl focus:outline-none" aria-label="Menú">
+            <button id="menu-toggle" class="sm:hidden text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white text-xl focus:outline-none" aria-label="Menú" aria-expanded="false" aria-controls="menu">
                 <i class="fas fa-bars"></i>
             </button>
             <ul id="menu" class="hidden sm:flex flex-col sm:flex-row w-full sm:w-auto mt-3 sm:mt-0 gap-1 sm:gap-6 text-sm font-medium">
@@ -205,7 +215,7 @@
                 </span>
                 <span data-i18n="hero.badge">Disponible para trabajo remoto · UTC‑4 a UTC+2</span>
             </div>
-            <img src="assets/img/alejandro.png" alt="Alejandro Chiquito" class="w-32 h-32 sm:w-40 sm:h-40 rounded-full mx-auto mb-6 border-4 border-brand dark:border-brand-sky shadow-lg shadow-brand/25 object-cover">
+            <img src="assets/img/alejandro.webp" alt="Alejandro Chiquito" width="160" height="160" fetchpriority="high" class="w-32 h-32 sm:w-40 sm:h-40 rounded-full mx-auto mb-6 border-4 border-brand dark:border-brand-sky shadow-lg shadow-brand/25 object-cover">
             <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white mb-4 tracking-tight">
                 Alejandro <span class="text-brand dark:text-brand-sky">Chiquito</span>
             </h1>
@@ -218,7 +228,7 @@
                 <a href="#projects" class="btn-shine inline-flex items-center gap-2 bg-brand hover:bg-brand-dark text-white font-semibold px-6 py-3 rounded-full transition-all duration-300 shadow-lg shadow-brand/30 hover:shadow-brand/45">
                     <i class="fas fa-rocket"></i> <span data-i18n="hero.cta1">Ver Proyectos</span>
                 </a>
-                <a href="Alejandro Jose Chiquito Petit C V.pdf" download class="btn-shine inline-flex items-center gap-2 border border-slate-300 dark:border-slate-700 hover:border-brand dark:hover:border-brand-sky text-slate-700 dark:text-slate-200 hover:text-brand dark:hover:text-brand-sky font-semibold px-6 py-3 rounded-full transition-all duration-300">
+                <a href="Alejandro-Chiquito-CV.pdf" download class="btn-shine inline-flex items-center gap-2 border border-slate-300 dark:border-slate-700 hover:border-brand dark:hover:border-brand-sky text-slate-700 dark:text-slate-200 hover:text-brand dark:hover:text-brand-sky font-semibold px-6 py-3 rounded-full transition-all duration-300">
                     <i class="fas fa-download"></i> <span data-i18n="hero.cta2">Descargar CV</span>
                 </a>
             </div>
@@ -310,7 +320,7 @@
                 <!-- Job 1 -->
                 <div class="relative flex flex-col md:flex-row gap-6 md:gap-10 items-start reveal">
                     <div class="md:w-5/12 md:text-right md:pr-10">
-                        <span class="inline-block bg-brand/10 dark:bg-brand-sky/10 text-brand-deep dark:text-brand-sky border border-brand/20 dark:border-brand-sky/20 text-xs font-bold px-3 py-1 rounded-full mb-2">08/2022 — Presente</span>
+                        <span data-i18n="exp.j1.date" class="inline-block bg-brand/10 dark:bg-brand-sky/10 text-brand-deep dark:text-brand-sky border border-brand/20 dark:border-brand-sky/20 text-xs font-bold px-3 py-1 rounded-full mb-2">08/2022 — Presente</span>
                         <h3 data-i18n="exp.j1.title" class="text-slate-900 dark:text-white font-bold text-lg">Desarrollador C# | .NET FullStack</h3>
                         <p class="text-slate-600 dark:text-slate-400 text-sm">Enterprise Software & Retail Solutions Firm</p>
                     </div>
@@ -346,7 +356,7 @@
                 <!-- Job 2 -->
                 <div class="relative flex flex-col md:flex-row gap-6 md:gap-10 items-start reveal">
                     <div class="md:w-5/12 md:text-right md:pr-10">
-                        <span class="inline-block bg-brand/10 dark:bg-brand-sky/10 text-brand-deep dark:text-brand-sky border border-brand/20 dark:border-brand-sky/20 text-xs font-bold px-3 py-1 rounded-full mb-2">10/2022 — Presente</span>
+                        <span data-i18n="exp.j2.date" class="inline-block bg-brand/10 dark:bg-brand-sky/10 text-brand-deep dark:text-brand-sky border border-brand/20 dark:border-brand-sky/20 text-xs font-bold px-3 py-1 rounded-full mb-2">10/2022 — Presente</span>
                         <h3 data-i18n="exp.j2.title" class="text-slate-900 dark:text-white font-bold text-lg">Desarrollador Web</h3>
                         <p data-i18n="exp.j2.company" class="text-slate-600 dark:text-slate-400 text-sm">Freelance / Independiente</p>
                     </div>
@@ -391,7 +401,7 @@
                         </div>
                         <div class="flex flex-wrap gap-1.5 mt-3">
                             <span class="skill-tag text-xs bg-white text-brand-deep dark:bg-navy-800 dark:text-brand-light px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700/70">C++</span>
-                            <span class="skill-tag text-xs bg-white text-brand-deep dark:bg-navy-800 dark:text-brand-light px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700/70">POO</span>
+                            <span data-i18n="skills.oop" class="skill-tag text-xs bg-white text-brand-deep dark:bg-navy-800 dark:text-brand-light px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700/70">POO</span>
                             <span data-i18n="skills.soft.technicalment" class="skill-tag text-xs bg-white text-brand-deep dark:bg-navy-800 dark:text-brand-light px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700/70">Mentoría Técnica</span>
                         </div>
                     </div>
@@ -421,7 +431,7 @@
                         <div class="flex flex-wrap gap-1.5 mt-3">
                             <span class="skill-tag text-xs bg-white text-brand-deep dark:bg-navy-800 dark:text-brand-light px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700/70">PHP</span>
                             <span class="skill-tag text-xs bg-white text-brand-deep dark:bg-navy-800 dark:text-brand-light px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700/70">MVC</span>
-                            <span class="skill-tag text-xs bg-white text-brand-deep dark:bg-navy-800 dark:text-brand-light px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700/70">POO</span>
+                            <span data-i18n="skills.oop" class="skill-tag text-xs bg-white text-brand-deep dark:bg-navy-800 dark:text-brand-light px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700/70">POO</span>
                             <span class="skill-tag text-xs bg-white text-brand-deep dark:bg-navy-800 dark:text-brand-light px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700/70">MySQL</span>
                             <span class="skill-tag text-xs bg-white text-brand-deep dark:bg-navy-800 dark:text-brand-light px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700/70">XAMPP</span>
                             <span class="skill-tag text-xs bg-white text-brand-deep dark:bg-navy-800 dark:text-brand-light px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700/70">Bootstrap</span>
@@ -484,7 +494,7 @@
                         <span class="skill-tag text-xs bg-white text-slate-700 dark:bg-navy-800 dark:text-slate-300 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700/70">MariaDB</span>
                         <span class="skill-tag text-xs bg-white text-slate-700 dark:bg-navy-800 dark:text-slate-300 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700/70">Entity Framework</span>
                         <span class="skill-tag text-xs bg-white text-slate-700 dark:bg-navy-800 dark:text-slate-300 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700/70">Eloquent ORM</span>
-                        <span class="skill-tag text-xs bg-white text-slate-700 dark:bg-navy-800 dark:text-slate-300 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700/70">Diagrama E-R</span>
+                        <span data-i18n="skills.db.er" class="skill-tag text-xs bg-white text-slate-700 dark:bg-navy-800 dark:text-slate-300 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700/70">Diagrama E-R</span>
                     </div>
                 </div>
                 <!-- DevOps -->
@@ -587,7 +597,7 @@
                         </div>
                     </div>
                     <p class="text-slate-500 text-xs mt-4 flex items-center gap-1.5">
-                        <i class="fas fa-calendar-alt"></i> ago 2023
+                        <i class="fas fa-calendar-alt"></i> <span data-i18n="cert.efset.date">ago 2023</span>
                     </p>
                 </div>
             </div>
@@ -713,7 +723,7 @@
                             <span class="skill-tag text-xs bg-white text-brand-deep dark:bg-navy-800 dark:text-brand-light px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700/60">CodeIgniter</span>
                             <span class="skill-tag text-xs bg-white text-brand-deep dark:bg-navy-800 dark:text-brand-light px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700/60">MVC</span>
                             <span class="skill-tag text-xs bg-white text-brand-deep dark:bg-navy-800 dark:text-brand-light px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700/60">MySQL</span>
-                            <span class="skill-tag text-xs bg-white text-brand-deep dark:bg-navy-800 dark:text-brand-light px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700/60">Cifrado</span>
+                            <span data-i18n="proj.tag.encryption" class="skill-tag text-xs bg-white text-brand-deep dark:bg-navy-800 dark:text-brand-light px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700/60">Cifrado</span>
                         </div>
                     </div>
                 </div>
@@ -795,7 +805,7 @@
                     <i class="fas fa-paper-plane"></i> alejcp.dev@gmail.com
                 </a>
                 <span class="hidden sm:inline text-slate-300 dark:text-slate-700">·</span>
-                <a href="Alejandro Jose Chiquito Petit C V.pdf" download
+                <a href="Alejandro-Chiquito-CV.pdf" download
                     class="inline-flex items-center gap-2 text-slate-500 hover:text-brand dark:hover:text-brand-sky transition-colors">
                     <i class="fas fa-file-pdf"></i> <span data-i18n="contact.cv">Descargar CV (PDF)</span>
                 </a>
@@ -805,7 +815,7 @@
 
     <!-- FOOTER -->
     <footer class="bg-white dark:bg-navy-950 border-t border-slate-200 dark:border-slate-800/80 py-6 text-center text-slate-500 text-sm">
-        <div class="max-w-6xl mx-auto px-4">
+        <div data-i18n="footer.copy" class="max-w-6xl mx-auto px-4">
             &copy; 2026 Alejandro Chiquito Petit. Todos los derechos reservados.
         </div>
     </footer>
@@ -823,18 +833,22 @@
     </button>
 
     <script>
-        // Mobile menu toggle
-        document.getElementById('menu-toggle').addEventListener('click', function () {
-            document.getElementById('menu').classList.toggle('hidden');
-            document.getElementById('menu').classList.toggle('flex');
+        // Mobile menu toggle (with aria-expanded sync)
+        const menuToggleBtn = document.getElementById('menu-toggle');
+        const menuEl = document.getElementById('menu');
+        menuToggleBtn.addEventListener('click', function () {
+            const isHidden = menuEl.classList.toggle('hidden');
+            menuEl.classList.toggle('flex');
+            menuToggleBtn.setAttribute('aria-expanded', String(!isHidden));
         });
 
         // Close mobile menu on link click
         document.querySelectorAll('#menu a').forEach(link => {
             link.addEventListener('click', () => {
                 if (window.innerWidth < 640) {
-                    document.getElementById('menu').classList.add('hidden');
-                    document.getElementById('menu').classList.remove('flex');
+                    menuEl.classList.add('hidden');
+                    menuEl.classList.remove('flex');
+                    menuToggleBtn.setAttribute('aria-expanded', 'false');
                 }
             });
         });
@@ -927,11 +941,13 @@
                 "about.stat3": "Years of experience<br>in development",
                 "exp.label": "Experience",
                 "exp.heading": "Impact Achievements",
-                "exp.j1.title": "C# | .NET Developer",
+                "exp.j1.date": "08/2022 — Present",
+                "exp.j1.title": "C# | .NET FullStack Developer",
                 "exp.j1.b1": "Automated price updates for <strong class=\"text-slate-900 dark:text-white\">+10,000 items</strong> in real time by integrating the AIMS electronic label API, eliminating manual errors.",
                 "exp.j1.b2": "Designed a centralized deployment system that distributes updates to <strong class=\"text-slate-900 dark:text-white\">40+ branches</strong> simultaneously, reducing deployment time from hours to minutes.",
                 "exp.j1.b3": "Integrated <strong class=\"text-slate-900 dark:text-white\">Hikvision</strong> biometric devices via ISAPI and .NET SDK, automating attendance recording for payroll calculation.",
                 "exp.j1.b4": "Developed a <strong class=\"text-slate-900 dark:text-white\">payroll</strong> module adapted to Venezuelan labor law, ensuring compliance and accuracy in benefits.",
+                "exp.j2.date": "10/2022 — Present",
                 "exp.j2.title": "Web Developer",
                 "exp.j2.company": "Freelance / Self-Employed",
                 "exp.j2.b1": "Led the complete development cycle with direct clients: from <strong class=\"text-slate-900 dark:text-white\">requirements analysis</strong> to implementation and training, delivering functional solutions with a single onboarding session.",
@@ -947,6 +963,8 @@
                 "exp.j4.b3": "Implemented the solution with <strong class=\"text-slate-900 dark:text-white\">XAMPP</strong> and virtual hosts, and trained the team with an introductory talk and <strong class=\"text-slate-900 dark:text-white\">user manuals</strong> for immediate system adoption.",
                 "skills.label": "Tech Stack",
                 "skills.heading": "Skills",
+                "skills.oop": "OOP",
+                "skills.db.er": "ER Modeling",
                 "skills.cat1": "Backend & Languages",
                 "skills.cat2": "Frontend",
                 "skills.cat3": "Databases & ORMs",
@@ -970,6 +988,7 @@
                 "cert.efset": "EF SET<br>C1 Advanced",
                 "cert.efset.reading": "Reading",
                 "cert.efset.proficiency": "Speaking",
+                "cert.efset.date": "Aug 2023",
                 "cert.php": "PHP Course",
                 "cert.sql": "SQL Fundamentals",
                 "cert.java": "Java Tutorial",
@@ -982,6 +1001,7 @@
                 "cert.tag.communication": "Communication",
                 "proj.label": "Portfolio",
                 "proj.heading": "Case Studies",
+                "proj.tag.encryption": "Encryption",
                 "proj.p1.badge": "DevOps · CI/CD",
                 "proj.p1.title": "Centralized Deployment System",
                 "proj.p1.problem": "<span class=\"text-amber-600 dark:text-amber-400 font-semibold\">Problem:</span> 40+ branches required manual software updates, causing inconsistencies and hours of downtime.",
