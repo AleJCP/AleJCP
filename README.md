@@ -1,12 +1,13 @@
-Systems Engineer & Backend Engineer
+# Alejandro Chiquito Petit
+### Systems Engineer & Backend Engineer · .NET (C#) & Laravel Specialist
 
-Specialized in the .NET (C#) and Laravel (PHP) ecosystem, with proven experience in ERP system development, enterprise process automation, and API and hardware integration. I design backend solutions that scale, standing out in the implementation of CI/CD pipelines and deployments on Windows Server with IIS, as well as Nginx and Apache on Linux environments.
+Specialized in the **.NET (C#)** and **Laravel (PHP)** ecosystem, with proven experience in ERP system architecture, enterprise process automation, and API & hardware integration (40+ branches with automated deployment, 10K+ real-time synced items). I design backend solutions that scale, standing out in CI/CD pipelines and deployments on Windows Server with IIS as well as Nginx and Apache on Linux environments.
 
-Contact me:
+🌐 **Portfolio:** [alejcp.github.io/AleJCP](https://alejcp.github.io/AleJCP/)  
+🔗 **LinkedIn:** [linkedin.com/in/alejcp](https://www.linkedin.com/in/alejcp)  
+📫 **Email:** [alejcp.dev@gmail.com](mailto:alejcp.dev@gmail.com)
 
-📫 alejcp.dev@gmail.com
-📫 alejandrojcp_18@hotmail.com
-![Profile View Counter](https://komarev.com/ghpvc/?username=AleJCP)
+![Profile View Counter](https://komarev.com/ghpvc/?username=AleJCP&color=0c60fc)
 <!---
 AleJCP/AleJCP is a ✨ special ✨ repository because its `README.md` (this file) appears on your GitHub profile.
 You can click the Preview link to take a look at your changes.
