@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 592" fill="none" role="img" aria-label="AleJCP">
+  <!-- Top-left bracket (Logo Navy) -->
+  <path d="M4 4H340L458 122H122V386H4V4Z" fill="#101428"/>
+  <!-- Bottom-right bracket (Logo Electric Blue) -->
+  <path d="M496 588H160L42 470H378V206H496V588Z" fill="#0C60FC"/>
+  <!-- Center square (Logo Cerulean) -->
+  <rect x="208" y="254" width="84" height="84" rx="16" fill="#0080C8"/>
+</svg>

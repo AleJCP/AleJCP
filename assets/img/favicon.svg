@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="none">
+  <style>
+    .bracket-primary { fill: #101428; }
+    .bracket-accent { fill: #0C60FC; }
+    .core-dot { fill: #0080C8; }
+    @media (prefers-color-scheme: dark) {
+      .bracket-primary { fill: #F1F5F9; }
+      .core-dot { fill: #38BDF8; }
+    }
+  </style>
+  <g transform="translate(50 4)">
+    <path class="bracket-primary" d="M4 4H340L458 122H122V386H4V4Z"/>
+    <path class="bracket-accent" d="M496 588H160L42 470H378V206H496V588Z"/>
+    <rect class="core-dot" x="208" y="254" width="84" height="84" rx="16"/>
+  </g>
+</svg>
