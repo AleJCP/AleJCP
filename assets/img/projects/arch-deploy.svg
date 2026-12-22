@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none" role="img" aria-label="Centralized Deployment System Architecture">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070B16"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="50%" cy="54%" r="42%">
+      <stop offset="0%" stop-color="#0C60FC" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#0C60FC" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid1" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#38BDF8" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrow1b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#60A5FA"/>
+    </marker>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#bg1)"/>
+  <rect width="640" height="360" fill="url(#grid1)"/>
+  <rect width="640" height="360" fill="url(#glow1)"/>
+
+  <!-- Top Header Bar -->
+  <text x="28" y="34" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" letter-spacing="1.2">ARCH // 01 · CENTRAL DEPLOYMENT</text>
+  <rect x="498" y="18" width="114" height="24" rx="12" fill="#10B981" fill-opacity="0.14" stroke="#34D399" stroke-opacity="0.5"/>
+  <circle cx="513" cy="30" r="3.5" fill="#34D399"/>
+  <text x="524" y="34" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">4h → 5 min</text>
+
+  <!-- Node 1: CI/CD Build -->
+  <rect x="28" y="138" width="142" height="92" rx="12" fill="#111B33" stroke="#1E3A5F" stroke-width="1.5"/>
+  <rect x="42" y="152" width="28" height="28" rx="7" fill="#0C60FC" fill-opacity="0.2"/>
+  <path d="M51 166l4 4 8-8" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="80" y="165" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">CI/CD</text>
+  <text x="80" y="180" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="10.5">Release Build</text>
+  <rect x="42" y="194" width="114" height="22" rx="5" fill="#0B1120" stroke="#1E293B"/>
+  <text x="99" y="209" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Delta Package</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="170" y1="184" x2="218" y2="184" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow1)"/>
+  <text x="195" y="174" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">Push</text>
+
+  <!-- Node 2: Central WCF Hub (Core) -->
+  <rect x="224" y="114" width="174" height="140" rx="14" fill="#13203D" stroke="#0C60FC" stroke-width="2"/>
+  <rect x="238" y="128" width="146" height="22" rx="6" fill="#0C60FC" fill-opacity="0.22"/>
+  <text x="311" y="143" text-anchor="middle" fill="#60A5FA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">CORE HUB · IIS</text>
+  <text x="311" y="172" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700">WCF Server</text>
+  <text x="311" y="191" text-anchor="middle" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="11">Version Manifest &amp; Sync</text>
+  <rect x="244" y="208" width="134" height="30" rx="7" fill="#0B1120" stroke="#1E3A5F"/>
+  <text x="311" y="227" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">SQL Server · Audit</text>
+
+  <!-- Fan-out connectors to 40+ Branches -->
+  <path d="M398 156 C432 156, 434 104, 466 104" stroke="#60A5FA" stroke-width="1.8" fill="none" marker-end="url(#arrow1b)"/>
+  <line x1="398" y1="184" x2="466" y2="184" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow1)"/>
+  <path d="M398 212 C432 212, 434 264, 466 264" stroke="#60A5FA" stroke-width="1.8" fill="none" marker-end="url(#arrow1b)"/>
+  <rect x="404" y="172" width="46" height="18" rx="4" fill="#0B1120" stroke="#0C60FC" stroke-opacity="0.6"/>
+  <text x="427" y="184" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="600">WCF</text>
+
+  <!-- Branch 01 -->
+  <rect x="472" y="76" width="140" height="56" rx="10" fill="#111B33" stroke="#1E3A5F" stroke-width="1.4"/>
+  <circle cx="489" cy="96" r="4" fill="#34D399"/>
+  <text x="500" y="100" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700">Branch #01</text>
+  <text x="486" y="119" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">WinForms · Auto-Sync</text>
+
+  <!-- Branch 02 -->
+  <rect x="472" y="156" width="140" height="56" rx="10" fill="#111B33" stroke="#38BDF8" stroke-opacity="0.65" stroke-width="1.5"/>
+  <circle cx="489" cy="176" r="4" fill="#34D399"/>
+  <text x="500" y="180" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700">Branch #02</text>
+  <text x="486" y="199" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Incremental Update</text>
+
+  <!-- Branch 40+ -->
+  <rect x="472" y="236" width="140" height="56" rx="10" fill="#111B33" stroke="#1E3A5F" stroke-width="1.4"/>
+  <circle cx="489" cy="256" r="4" fill="#34D399"/>
+  <text x="500" y="260" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700">Branch #40+</text>
+  <text x="486" y="279" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Zero Downtime</text>
+
+  <!-- Footer legend -->
+  <text x="28" y="334" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">C# · WCF · WinForms · SQL Server · IIS · 40+ Simultaneous Nodes</text>
+</svg>
